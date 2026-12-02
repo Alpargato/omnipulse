@@ -31,11 +31,3 @@ Idiomas de la interfaz: español, inglés, alemán y árabe.
 4. En el móvil puedes instalarla como aplicación (PWA).
 
 Las credenciales de Spotify o Apple Music, si se usan, se guardan solo en ese navegador.
-
-## Publicar cambios en GitHub
-
-En este equipo, el archivo `Subir-GitHub.bat` (no se sube al repositorio) prepara el commit y lo envía a [github.com/Alpargato/omnipulse](https://github.com/Alpargato/omnipulse).
-
-Edita `index.html`. El archivo `omnipulse_analizador_musical_multiplataforma.html` es una copia local y no entra en el repositorio.
-
-Hace falta Git, y GitHub CLI (`gh`) con sesión iniciada si el repositorio todavía no existe. Git debe tener ya configurados el nombre y el email de quien hace el commit.
