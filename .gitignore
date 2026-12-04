@@ -1,6 +1,1 @@
-# Ayuda local para publicar. No forma parte del repositorio público.
-Subir-GitHub.bat
-scripts/publish-github.ps1
-
-# Copia local con el nombre antiguo. El archivo que se publica es index.html.
-omnipulse_analizador_musical_multiplataforma.html
+priv/
