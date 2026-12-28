@@ -1,12 +1,4 @@
-    /**
-     * ============================================================================
-     * OMNIPULSE - ANALIZADOR MUSICAL MULTIPLATAFORMA 100% LOCAL (INDEXEDDB)
-     * ============================================================================
-     */
 
-    // ----------------------------------------------------------------------------
-    // 0. SISTEMA DE INTERNACIONALIZACIÓN (ES / EN / DE / AR + RTL)
-    // ----------------------------------------------------------------------------
     const LOCALE_MAP = {
       es: 'es-ES',
       en: 'en-US',
@@ -28,7 +20,7 @@
         'sidebar.vault': 'Bóveda Local',
         'sidebar.install': 'Instalar como App en móvil',
         'sidebar.installShort': 'Instalar como App',
-        'sidebar.privacy': '100% Privado · Procesado en tu dispositivo',
+        'sidebar.privacy': 'Historial en tu dispositivo · Sin cuenta de Raw Proyect',
         'sidebar.back': 'Volver a Raw Proyect',
         'search.placeholder': 'Buscar artista o tema...',
         'filter.all': 'Todas',
@@ -40,9 +32,13 @@
         'period.yearPrefix': 'Año {year}',
         'period.filteredCount': '{period} · {count} reproducciones filtradas',
         'empty.title': 'Tu historial musical de todas tus apps, en un solo lugar',
-        'empty.desc': 'Combina reproducciones de <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> y <strong class="text-white">Amazon Music</strong>. Sin servidores externos ni registro: todo se procesa en tu navegador.',
-        'empty.connectCta': 'Conectar plataformas',
+        'empty.desc': 'Combina reproducciones de <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> y <strong class="text-white">Amazon Music</strong>. El historial se guarda en este navegador. Las carátulas de iTunes solo se piden si las activas.',
+        'empty.connectCta': 'Abrir portales de exportación',
         'empty.cta': 'Importar mis archivos JSON / CSV',
+        'demo.open': 'Ver demo',
+        'demo.exit': 'Salir de la demo',
+        'demo.title': 'Datos de ejemplo',
+        'demo.notice': 'Artistas y canciones inventados. No se guardan ni se mezclan con tu historial.',
         'kpi.historic': 'histórico',
         'kpi.plays': 'reproducciones totales',
         'kpi.min': 'min',
@@ -127,9 +123,9 @@
         'wrapped.shareTitle': 'Mi OmniPulsed',
         'wrapped.shareText': 'Mis estadísticas musicales multiplataforma en OmniPulse',
         'import.title': 'Importador Universal Multiplataforma',
-        'import.sub': 'Arrastra tus archivos JSON o CSV de cualquier plataforma. Deduplicación automática en IndexedDB.',
+        'import.sub': 'Arrastra el ZIP, JSON o CSV de cada plataforma, o la copia de seguridad de OmniPulse. No hace falta descomprimir. Los duplicados se descartan solos.',
         'import.dropTitle': 'Toca para seleccionar o arrastra aquí tus archivos',
-        'import.dropSub': 'Admite múltiples archivos <code class="text-zinc-200">.json</code> y <code class="text-zinc-200">.csv</code> simultáneamente',
+        'import.dropSub': 'Admite múltiples archivos <code class="text-zinc-200">.zip</code>, <code class="text-zinc-200">.json</code> y <code class="text-zinc-200">.csv</code> simultáneamente',
         'import.analyzing': 'Analizando archivos...',
         'import.processing': 'Procesando {name}...',
         'import.saving': 'Guardando en bóveda IndexedDB...',
@@ -151,7 +147,7 @@
         'artistModal.playsLong': '{count} reproducciones',
         'artistModal.createCard': 'Crear tarjeta OmniPulsed de este artista',
         'install.title': 'Instalar OmniPulse como App',
-        'install.intro': 'OmniPulse está diseñado como Progressive Web App (PWA) para funcionar a pantalla completa en tu teléfono sin barras de navegador:',
+        'install.intro': 'Puedes añadir OmniPulse a la pantalla de inicio para abrirlo a pantalla completa:',
         'install.iosTitle': 'En iPhone / iPad (Safari):',
         'install.ios1': 'Abre este archivo o enlace en <strong>Safari</strong>.',
         'install.ios2': 'Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba).',
@@ -173,45 +169,26 @@
         'toast.downloaded': 'Imagen OmniPulsed descargada en PNG',
         'toast.shared': '¡OmniPulsed compartido!',
         'toast.importError': 'Error leyendo {name}',
+        'toast.fileTooLarge': '{name} supera el límite de 25 MB',
+        'toast.tooManyRecords': 'La importación supera el límite de 400.000 registros',
+        'artwork.toggle': 'Buscar carátulas en iTunes. Envía el nombre del artista a Apple solo si lo activas.',
         'toast.imported': '+{count} reproducciones importadas',
         'toast.vaultEmpty': 'La bóveda está vacía',
         'toast.backupDownloaded': 'Copia de seguridad descargada',
         'toast.vaultCleared': 'Bóveda local vaciada',
         'bridge.badge': '⚡ Puente Directo · Sin Registro',
-        'bridge.title': 'Conectar Plataformas',
-        'bridge.sub': 'Inicia sesión directamente en tu plataforma para descargar tu historial oficial y suéltalo aquí, o usa la conexión API avanzada.',
-        'bridge.spotifyDesc': 'Inicia sesión en tu cuenta y descarga tu historial',
-        'bridge.appleDesc': 'Inicia sesión con tu Apple ID para exportar tus datos',
-        'bridge.youtubeDesc': 'Inicia sesión con Google para descargar tu historial',
-        'bridge.amazonDesc': 'Inicia sesión en Amazon para solicitar tus datos',
-        'bridge.ready': 'Acceso directo',
-        'bridge.connected': 'Conectado',
-        'bridge.loginSpotify': 'Iniciar sesión en Spotify ↗',
-        'bridge.loginApple': 'Iniciar sesión en Apple ↗',
-        'bridge.loginYoutube': 'Iniciar sesión en Google ↗',
-        'bridge.loginAmazon': 'Iniciar sesión en Amazon ↗',
-        'bridge.apiAdvanced': 'API',
-        'bridge.directToast': 'Inicia sesión en {platform}, solicita o descarga tu historial y arrástralo abajo.',
-        'bridge.syncNow': 'Sincronizar',
-        'bridge.disconnect': 'Desconectar',
-        'bridge.redirectLabel': 'Redirect URI para tu app:',
-        'bridge.copyBtn': 'Copiar',
-        'bridge.copied': 'Redirect URI copiada',
-        'bridge.localNote': 'Se guarda solo en tu navegador (localStorage). Sin registro ni servidores externos.',
-        'bridge.authorizeBtn': 'Autorizar y conectar',
-        'bridge.modalTitleSpotify': 'Puente directo con Spotify (OAuth PKCE)',
-        'bridge.modalDescSpotify': 'Introduce tu Spotify Client ID (de developer.spotify.com/dashboard) para autorizar la lectura de tus reproducciones recientes directamente desde tu navegador.',
-        'bridge.modalTitleYoutube': 'Puente directo con YouTube (Google OAuth)',
-        'bridge.modalDescYoutube': 'Introduce tu Google OAuth Client ID (con YouTube Data API v3 habilitada) para importar tus vídeos musicales marcados con Me gusta.',
-        'bridge.modalTitleApple': 'Puente directo con Apple Music (MusicKit JS)',
-        'bridge.modalDescApple': 'Introduce tu Apple Music Developer Token (JWT) para conectar MusicKit JS e importar tus pistas reproducidas recientemente.',
-        'bridge.labelClientId': 'Client ID',
-        'bridge.labelDevToken': 'Developer Token (JWT)',
-        'bridge.missingCred': 'Introduce una credencial válida',
-        'bridge.syncSuccess': '+{count} reproducciones sincronizadas desde {platform}',
-        'bridge.syncEmpty': 'Conexión activa, sin nuevas reproducciones en {platform}',
-        'bridge.syncError': 'Error al sincronizar con {platform}',
-        'bridge.disconnectedToast': 'Desconectado de {platform}'
+        'bridge.title': 'Consigue tu historial',
+        'bridge.sub': 'Abre la página de cada plataforma, descarga tus datos y suelta el ZIP abajo.',
+        'bridge.spotifyDesc': 'Abre la página de privacidad de Spotify para descargar el paquete',
+        'bridge.appleDesc': 'Abre privacy.apple.com para pedir tus datos de Apple Music',
+        'bridge.youtubeDesc': 'Abre Google Takeout para descargar watch-history.json',
+        'bridge.amazonDesc': 'Abre el centro de privacidad de Amazon para solicitar tus datos',
+        'bridge.ready': 'Portal oficial',
+        'bridge.loginSpotify': 'Abrir privacidad de Spotify ↗',
+        'bridge.loginApple': 'Abrir privacidad de Apple ↗',
+        'bridge.loginYoutube': 'Abrir Google Takeout ↗',
+        'bridge.loginAmazon': 'Abrir privacidad de Amazon ↗',
+        'bridge.directToast': 'En {platform}, descarga el historial y suéltalo en el importador de abajo.'
       },
       en: {
         'meta.title': 'OmniPulse · Your Unified Music Universe',
@@ -226,7 +203,7 @@
         'sidebar.vault': 'Local Vault',
         'sidebar.install': 'Install as Mobile App',
         'sidebar.installShort': 'Install as App',
-        'sidebar.privacy': '100% Private · Processed on your device',
+        'sidebar.privacy': 'History stays on this device · No Raw Proyect account',
         'sidebar.back': 'Back to Raw Proyect',
         'search.placeholder': 'Search artist or track...',
         'filter.all': 'All',
@@ -238,9 +215,13 @@
         'period.yearPrefix': 'Year {year}',
         'period.filteredCount': '{period} · {count} filtered plays',
         'empty.title': 'Your music history from all your apps, in one place',
-        'empty.desc': 'Combine plays from <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong>, and <strong class="text-white">Amazon Music</strong>. No external servers or sign-up: everything runs locally in your browser.',
-        'empty.connectCta': 'Connect platforms',
+        'empty.desc': 'Combine plays from <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong>, and <strong class="text-white">Amazon Music</strong>. History stays in this browser. iTunes covers are requested only if you turn them on.',
+        'empty.connectCta': 'Open export portals',
         'empty.cta': 'Import my JSON / CSV files',
+        'demo.open': 'View demo',
+        'demo.exit': 'Exit demo',
+        'demo.title': 'Sample data',
+        'demo.notice': 'Made-up artists and songs. They are not saved or mixed with your history.',
         'kpi.historic': 'all-time',
         'kpi.plays': 'total plays',
         'kpi.min': 'min',
@@ -325,9 +306,9 @@
         'wrapped.shareTitle': 'My OmniPulsed',
         'wrapped.shareText': 'My multi-platform music stats on OmniPulse',
         'import.title': 'Universal Multi-Platform Importer',
-        'import.sub': 'Drag and drop your JSON or CSV files from any platform. Automatic deduplication in IndexedDB.',
+        'import.sub': 'Drop the ZIP, JSON or CSV from each platform, or an OmniPulse backup. No need to unzip. Duplicates are discarded automatically.',
         'import.dropTitle': 'Tap to select or drop your files here',
-        'import.dropSub': 'Supports multiple <code class="text-zinc-200">.json</code> and <code class="text-zinc-200">.csv</code> files at once',
+        'import.dropSub': 'Supports multiple <code class="text-zinc-200">.zip</code>, <code class="text-zinc-200">.json</code> and <code class="text-zinc-200">.csv</code> files at once',
         'import.analyzing': 'Analyzing files...',
         'import.processing': 'Processing {name}...',
         'import.saving': 'Saving to IndexedDB vault...',
@@ -349,7 +330,7 @@
         'artistModal.playsLong': '{count} plays',
         'artistModal.createCard': 'Create OmniPulsed card for this artist',
         'install.title': 'Install OmniPulse as App',
-        'install.intro': 'OmniPulse is built as a Progressive Web App (PWA) to run full-screen on your phone without browser bars:',
+        'install.intro': 'You can add OmniPulse to your home screen to open it full screen:',
         'install.iosTitle': 'On iPhone / iPad (Safari):',
         'install.ios1': 'Open this link in <strong>Safari</strong>.',
         'install.ios2': 'Tap the <strong>Share</strong> button (square with upward arrow).',
@@ -371,45 +352,26 @@
         'toast.downloaded': 'OmniPulsed PNG downloaded',
         'toast.shared': 'OmniPulsed shared!',
         'toast.importError': 'Error reading {name}',
+        'toast.fileTooLarge': '{name} is over the 25 MB limit',
+        'toast.tooManyRecords': 'This import is over the 400,000 record limit',
+        'artwork.toggle': 'Look up covers on iTunes. This sends the artist name to Apple only if you turn it on.',
         'toast.imported': '+{count} plays imported',
         'toast.vaultEmpty': 'Vault is empty',
         'toast.backupDownloaded': 'Backup downloaded',
         'toast.vaultCleared': 'Local vault cleared',
         'bridge.badge': '⚡ Direct Bridge · No Sign-Up',
-        'bridge.title': 'Connect Platforms',
-        'bridge.sub': 'Sign in directly to your platform to download your official history and drop it below, or use the advanced API connection.',
-        'bridge.spotifyDesc': 'Sign in to your account and download your history',
-        'bridge.appleDesc': 'Sign in with your Apple ID to export your data',
-        'bridge.youtubeDesc': 'Sign in with Google to download your history',
-        'bridge.amazonDesc': 'Sign in to Amazon to request your data',
-        'bridge.ready': 'Direct access',
-        'bridge.connected': 'Connected',
-        'bridge.loginSpotify': 'Sign in to Spotify ↗',
-        'bridge.loginApple': 'Sign in to Apple ↗',
-        'bridge.loginYoutube': 'Sign in to Google ↗',
-        'bridge.loginAmazon': 'Sign in to Amazon ↗',
-        'bridge.apiAdvanced': 'API',
-        'bridge.directToast': 'Sign in to {platform}, download your history, and drop the file below.',
-        'bridge.syncNow': 'Sync now',
-        'bridge.disconnect': 'Disconnect',
-        'bridge.redirectLabel': 'Redirect URI for your app:',
-        'bridge.copyBtn': 'Copy',
-        'bridge.copied': 'Redirect URI copied',
-        'bridge.localNote': 'Stored only in your browser (localStorage). No sign-up or external servers.',
-        'bridge.authorizeBtn': 'Authorize & connect',
-        'bridge.modalTitleSpotify': 'Direct Bridge with Spotify (OAuth PKCE)',
-        'bridge.modalDescSpotify': 'Enter your Spotify Client ID (from developer.spotify.com/dashboard) to authorize reading your recently played tracks directly in the browser.',
-        'bridge.modalTitleYoutube': 'Direct Bridge with YouTube (Google OAuth)',
-        'bridge.modalDescYoutube': 'Enter your Google OAuth Client ID (with YouTube Data API v3 enabled) to import your liked music videos.',
-        'bridge.modalTitleApple': 'Direct Bridge with Apple Music (MusicKit JS)',
-        'bridge.modalDescApple': 'Enter your Apple Music Developer Token (JWT) to connect MusicKit JS and import your recently played tracks.',
-        'bridge.labelClientId': 'Client ID',
-        'bridge.labelDevToken': 'Developer Token (JWT)',
-        'bridge.missingCred': 'Please enter a valid credential',
-        'bridge.syncSuccess': '+{count} plays synced from {platform}',
-        'bridge.syncEmpty': 'Connected, no new plays found on {platform}',
-        'bridge.syncError': 'Error syncing with {platform}',
-        'bridge.disconnectedToast': 'Disconnected from {platform}'
+        'bridge.title': 'Get your history',
+        'bridge.sub': 'Open each platform page, download your data and drop the ZIP below.',
+        'bridge.spotifyDesc': 'Open Spotify privacy to download the account package',
+        'bridge.appleDesc': 'Open privacy.apple.com to request your Apple Music data',
+        'bridge.youtubeDesc': 'Open Google Takeout to download watch-history.json',
+        'bridge.amazonDesc': 'Open Amazon privacy to request your data',
+        'bridge.ready': 'Official portal',
+        'bridge.loginSpotify': 'Open Spotify privacy ↗',
+        'bridge.loginApple': 'Open Apple privacy ↗',
+        'bridge.loginYoutube': 'Open Google Takeout ↗',
+        'bridge.loginAmazon': 'Open Amazon privacy ↗',
+        'bridge.directToast': 'On {platform}, download the history and drop it in the importer below.'
       },
       de: {
         'meta.title': 'OmniPulse · Dein vereintes Musikuniversum',
@@ -424,7 +386,7 @@
         'sidebar.vault': 'Lokaler Tresor',
         'sidebar.install': 'Als App installieren',
         'sidebar.installShort': 'Als App installieren',
-        'sidebar.privacy': '100% Privat · Lokal auf deinem Gerät',
+        'sidebar.privacy': 'Verlauf auf diesem Gerät · Kein Raw-Proyect-Konto',
         'sidebar.back': 'Zurück zu Raw Proyect',
         'search.placeholder': 'Künstler oder Titel suchen...',
         'filter.all': 'Alle',
@@ -436,9 +398,13 @@
         'period.yearPrefix': 'Jahr {year}',
         'period.filteredCount': '{period} · {count} gefilterte Wiedergaben',
         'empty.title': 'Dein Musikverlauf aus all deinen Apps an einem Ort',
-        'empty.desc': 'Kombiniere Wiedergaben von <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> und <strong class="text-white">Amazon Music</strong>. Ohne externe Server oder Registrierung: alles läuft lokal in deinem Browser.',
-        'empty.connectCta': 'Plattformen verbinden',
+        'empty.desc': 'Kombiniere Wiedergaben von <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> und <strong class="text-white">Amazon Music</strong>. Der Verlauf bleibt in diesem Browser. iTunes-Cover werden nur geladen, wenn du sie aktivierst.',
+        'empty.connectCta': 'Export-Portale öffnen',
         'empty.cta': 'Meine JSON / CSV-Dateien importieren',
+        'demo.open': 'Demo ansehen',
+        'demo.exit': 'Demo beenden',
+        'demo.title': 'Beispieldaten',
+        'demo.notice': 'Erfundene Künstler und Songs. Sie werden nicht gespeichert und nicht mit deinem Verlauf vermischt.',
         'kpi.historic': 'gesamt',
         'kpi.plays': 'Wiedergaben gesamt',
         'kpi.min': 'Min.',
@@ -523,9 +489,9 @@
         'wrapped.shareTitle': 'Mein OmniPulsed',
         'wrapped.shareText': 'Meine plattformübergreifenden Musikstatistiken auf OmniPulse',
         'import.title': 'Universeller Multi-Plattform-Importer',
-        'import.sub': 'Ziehe deine JSON- oder CSV-Dateien hierher. Automatische Deduplizierung in IndexedDB.',
+        'import.sub': 'ZIP, JSON oder CSV jeder Plattform oder ein OmniPulse-Backup hierher ziehen. Entpacken ist nicht nötig. Duplikate werden automatisch verworfen.',
         'import.dropTitle': 'Tippen zum Auswählen oder Dateien hier ablegen',
-        'import.dropSub': 'Unterstützt mehrere <code class="text-zinc-200">.json</code>- und <code class="text-zinc-200">.csv</code>-Dateien gleichzeitig',
+        'import.dropSub': 'Unterstützt mehrere <code class="text-zinc-200">.zip</code>-, <code class="text-zinc-200">.json</code>- und <code class="text-zinc-200">.csv</code>-Dateien gleichzeitig',
         'import.analyzing': 'Dateien werden analysiert...',
         'import.processing': 'Verarbeite {name}...',
         'import.saving': 'Speichere im IndexedDB-Tresor...',
@@ -547,7 +513,7 @@
         'artistModal.playsLong': '{count} Wiedergaben',
         'artistModal.createCard': 'OmniPulsed-Karte für diesen Künstler erstellen',
         'install.title': 'OmniPulse als App installieren',
-        'install.intro': 'OmniPulse ist als Progressive Web App (PWA) konzipiert, um auf deinem Smartphone im Vollbildmodus zu laufen:',
+        'install.intro': 'Du kannst OmniPulse zum Startbildschirm hinzufügen, um es im Vollbild zu öffnen:',
         'install.iosTitle': 'Auf iPhone / iPad (Safari):',
         'install.ios1': 'Öffne diesen Link in <strong>Safari</strong>.',
         'install.ios2': 'Tippe auf <strong>Teilen</strong> (Quadrat mit Pfeil nach oben).',
@@ -569,45 +535,26 @@
         'toast.downloaded': 'OmniPulsed-PNG heruntergeladen',
         'toast.shared': 'OmniPulsed geteilt!',
         'toast.importError': 'Fehler beim Lesen von {name}',
+        'toast.fileTooLarge': '{name} überschreitet das Limit von 25 MB',
+        'toast.tooManyRecords': 'Der Import überschreitet das Limit von 400.000 Einträgen',
+        'artwork.toggle': 'Cover bei iTunes suchen. Der Künstlername geht nur an Apple, wenn du das aktivierst.',
         'toast.imported': '+{count} Wiedergaben importiert',
         'toast.vaultEmpty': 'Tresor ist leer',
         'toast.backupDownloaded': 'Backup heruntergeladen',
         'toast.vaultCleared': 'Lokaler Tresor geleert',
         'bridge.badge': '⚡ Direkte Brücke · Ohne Registrierung',
-        'bridge.title': 'Plattformen verbinden',
-        'bridge.sub': 'Melde dich direkt bei deiner Plattform an, um deinen offiziellen Verlauf herunterzuladen, oder nutze die erweiterte API-Verbindung.',
-        'bridge.spotifyDesc': 'Im Konto anmelden und Verlauf herunterladen',
-        'bridge.appleDesc': 'Mit Apple-ID anmelden und Daten exportieren',
-        'bridge.youtubeDesc': 'Mit Google anmelden und Verlauf herunterladen',
-        'bridge.amazonDesc': 'Bei Amazon anmelden und Daten anfordern',
-        'bridge.ready': 'Direktzugang',
-        'bridge.connected': 'Verbunden',
-        'bridge.loginSpotify': 'Bei Spotify anmelden ↗',
-        'bridge.loginApple': 'Bei Apple anmelden ↗',
-        'bridge.loginYoutube': 'Bei Google anmelden ↗',
-        'bridge.loginAmazon': 'Bei Amazon anmelden ↗',
-        'bridge.apiAdvanced': 'API',
-        'bridge.directToast': 'Melde dich bei {platform} an, lade deinen Verlauf herunter und ziehe ihn unten hinein.',
-        'bridge.syncNow': 'Synchronisieren',
-        'bridge.disconnect': 'Trennen',
-        'bridge.redirectLabel': 'Redirect-URI für deine App:',
-        'bridge.copyBtn': 'Kopieren',
-        'bridge.copied': 'Redirect-URI kopiert',
-        'bridge.localNote': 'Wird nur in deinem Browser (localStorage) gespeichert. Ohne Registrierung oder externe Server.',
-        'bridge.authorizeBtn': 'Autorisieren & verbinden',
-        'bridge.modalTitleSpotify': 'Direkte Brücke zu Spotify (OAuth PKCE)',
-        'bridge.modalDescSpotify': 'Gib deine Spotify Client ID (von developer.spotify.com/dashboard) ein, um deine kürzlich gehörten Titel direkt im Browser abzurufen.',
-        'bridge.modalTitleYoutube': 'Direkte Brücke zu YouTube (Google OAuth)',
-        'bridge.modalDescYoutube': 'Gib deine Google OAuth Client ID (mit aktivierter YouTube Data API v3) ein, um deine gelikten Musikvideos zu importieren.',
-        'bridge.modalTitleApple': 'Direkte Brücke zu Apple Music (MusicKit JS)',
-        'bridge.modalDescApple': 'Gib deinen Apple Music Developer Token (JWT) ein, um MusicKit JS zu verbinden und kürzlich gespielte Titel zu importieren.',
-        'bridge.labelClientId': 'Client ID',
-        'bridge.labelDevToken': 'Developer Token (JWT)',
-        'bridge.missingCred': 'Bitte gib gültige Zugangsdaten ein',
-        'bridge.syncSuccess': '+{count} Wiedergaben von {platform} synchronisiert',
-        'bridge.syncEmpty': 'Verbunden, keine neuen Wiedergaben auf {platform}',
-        'bridge.syncError': 'Fehler beim Synchronisieren mit {platform}',
-        'bridge.disconnectedToast': 'Von {platform} getrennt'
+        'bridge.title': 'Hol dir deinen Verlauf',
+        'bridge.sub': 'Öffne die Seite jeder Plattform, lade deine Daten herunter und lege die ZIP-Datei unten ab.',
+        'bridge.spotifyDesc': 'Spotify-Datenschutz öffnen und das Kontopaket laden',
+        'bridge.appleDesc': 'privacy.apple.com öffnen und Apple-Music-Daten anfordern',
+        'bridge.youtubeDesc': 'Google Takeout öffnen und watch-history.json laden',
+        'bridge.amazonDesc': 'Amazon-Datenschutz öffnen und Daten anfordern',
+        'bridge.ready': 'Offizielles Portal',
+        'bridge.loginSpotify': 'Spotify-Datenschutz öffnen ↗',
+        'bridge.loginApple': 'Apple-Datenschutz öffnen ↗',
+        'bridge.loginYoutube': 'Google Takeout öffnen ↗',
+        'bridge.loginAmazon': 'Amazon-Datenschutz öffnen ↗',
+        'bridge.directToast': 'Lade bei {platform} den Verlauf herunter und lege ihn unten im Importer ab.'
       },
       ar: {
         'meta.title': 'OmniPulse · عالمك الموسيقي الموحد',
@@ -622,7 +569,7 @@
         'sidebar.vault': 'الخزنة المحلية',
         'sidebar.install': 'تثبيت كتطبيق على الجوال',
         'sidebar.installShort': 'تثبيت كتطبيق',
-        'sidebar.privacy': 'خاص 100% · يُعالج على جهازك',
+        'sidebar.privacy': 'السجل على جهازك · بدون حساب Raw Proyect',
         'sidebar.back': 'العودة إلى Raw Proyect',
         'search.placeholder': 'ابحث عن فنان أو أغنية...',
         'filter.all': 'الكل',
@@ -634,9 +581,13 @@
         'period.yearPrefix': 'سنة {year}',
         'period.filteredCount': '{period} · {count} تشغيل مُصفّى',
         'empty.title': 'سجلك الموسيقي من جميع تطبيقاتك في مكان واحد',
-        'empty.desc': 'اجمع مرات التشغيل من <strong class="text-white">Spotify</strong> و<strong class="text-white">Apple Music</strong> و<strong class="text-white">YouTube / YT Music</strong> و<strong class="text-white">Amazon Music</strong>. بدون خوادم خارجية أو تسجيل: كل شيء يعمل داخل متصفحك.',
-        'empty.connectCta': 'ربط المنصات',
+        'empty.desc': 'اجمع مرات التشغيل من <strong class="text-white">Spotify</strong> و<strong class="text-white">Apple Music</strong> و<strong class="text-white">YouTube / YT Music</strong> و<strong class="text-white">Amazon Music</strong>. يبقى السجل في هذا المتصفح. أغلفة iTunes تُطلب فقط إذا فعّلتها.',
+        'empty.connectCta': 'فتح بوابات التصدير',
         'empty.cta': 'استيراد ملفات JSON / CSV',
+        'demo.open': 'عرض تجريبي',
+        'demo.exit': 'إنهاء العرض',
+        'demo.title': 'بيانات تجريبية',
+        'demo.notice': 'فنانون وأغانٍ من وحي الخيال. لا تُحفظ ولا تختلط بسجلك.',
         'kpi.historic': 'تاريخي',
         'kpi.plays': 'إجمالي مرات التشغيل',
         'kpi.min': 'د',
@@ -721,9 +672,9 @@
         'wrapped.shareTitle': 'بطاقتي في OmniPulsed',
         'wrapped.shareText': 'إحصائياتي الموسيقية متعددة المنصات على OmniPulse',
         'import.title': 'مستورد البيانات الشامل متعدد المنصات',
-        'import.sub': 'اسحب ملفات JSON أو CSV من أي منصة. إزالة التكرار تلقائياً في IndexedDB.',
+        'import.sub': 'أفلت ملف ZIP أو JSON أو CSV من كل منصة، أو نسخة OmniPulse الاحتياطية. لا حاجة لفك الضغط. تُحذف التكرارات تلقائياً.',
         'import.dropTitle': 'اضغط للاختيار أو اسحب الملفات هنا',
-        'import.dropSub': 'يدعم عدة ملفات <code class="text-zinc-200">.json</code> و<code class="text-zinc-200">.csv</code> في وقت واحد',
+        'import.dropSub': 'يدعم عدة ملفات <code class="text-zinc-200">.zip</code>, <code class="text-zinc-200">.json</code> و<code class="text-zinc-200">.csv</code> في وقت واحد',
         'import.analyzing': 'جاري تحليل الملفات...',
         'import.processing': 'جاري معالجة {name}...',
         'import.saving': 'جاري الحفظ في خزنة IndexedDB...',
@@ -745,7 +696,7 @@
         'artistModal.playsLong': '{count} تشغيل',
         'artistModal.createCard': 'إنشاء بطاقة OmniPulsed لهذا الفنان',
         'install.title': 'تثبيت OmniPulse كتطبيق',
-        'install.intro': 'صُمّم OmniPulse كتطبيق ويب تقدمي (PWA) للعمل بملء الشاشة على هاتفك بدون أشرطة المتصفح:',
+        'install.intro': 'يمكنك إضافة OmniPulse إلى الشاشة الرئيسية لفتحه بملء الشاشة:',
         'install.iosTitle': 'على iPhone / iPad (Safari):',
         'install.ios1': 'افتح هذا الرابط في متصفح <strong>Safari</strong>.',
         'install.ios2': 'اضغط على زر <strong>المشاركة</strong> (مربع بسهم للأعلى).',
@@ -767,45 +718,26 @@
         'toast.downloaded': 'تم تحميل صورة OmniPulsed بصيغة PNG',
         'toast.shared': 'تمت مشاركة OmniPulsed!',
         'toast.importError': 'خطأ في قراءة {name}',
+        'toast.fileTooLarge': '{name} يتجاوز حد 25 ميغابايت',
+        'toast.tooManyRecords': 'الاستيراد يتجاوز حد 400000 سجل',
+        'artwork.toggle': 'البحث عن الأغلفة في iTunes. يُرسل اسم الفنان إلى Apple فقط إذا فعّلت ذلك.',
         'toast.imported': 'تم استيراد +{count} تشغيل',
         'toast.vaultEmpty': 'الخزنة فارغة',
         'toast.backupDownloaded': 'تم تحميل النسخة الاحتياطية',
         'toast.vaultCleared': 'تم إفراغ الخزنة المحلية',
         'bridge.badge': '⚡ جسر مباشر · بدون تسجيل',
-        'bridge.title': 'ربط المنصات',
-        'bridge.sub': 'سجّل الدخول مباشرة إلى منصتك لتنزيل سجلك الرسمي وأفلته هنا، أو استخدم اتصال API المتقدم.',
-        'bridge.spotifyDesc': 'سجّل الدخول إلى حسابك ونزّل سجلك',
-        'bridge.appleDesc': 'سجّل الدخول بحساب Apple ID لتصدير بياناتك',
-        'bridge.youtubeDesc': 'سجّل الدخول بحساب Google لتنزيل سجلك',
-        'bridge.amazonDesc': 'سجّل الدخول إلى Amazon لطلب بياناتك',
-        'bridge.ready': 'وصول مباشر',
-        'bridge.connected': 'متصل',
-        'bridge.loginSpotify': 'تسجيل الدخول إلى Spotify ↗',
-        'bridge.loginApple': 'تسجيل الدخول إلى Apple ↗',
-        'bridge.loginYoutube': 'تسجيل الدخول إلى Google ↗',
-        'bridge.loginAmazon': 'تسجيل الدخول إلى Amazon ↗',
-        'bridge.apiAdvanced': 'API',
-        'bridge.directToast': 'سجّل الدخول في {platform}، نزّل ملف السجل وأفلته بالأسفل.',
-        'bridge.syncNow': 'مزامنة الآن',
-        'bridge.disconnect': 'فصل',
-        'bridge.redirectLabel': 'رابط إعادة التوجيه (Redirect URI):',
-        'bridge.copyBtn': 'نسخ',
-        'bridge.copied': 'تم نسخ رابط إعادة التوجيه',
-        'bridge.localNote': 'يُحفظ في متصفحك فقط (localStorage). بدون تسجيل أو خوادم خارجية.',
-        'bridge.authorizeBtn': 'تفويض وربط',
-        'bridge.modalTitleSpotify': 'جسر مباشر مع Spotify (OAuth PKCE)',
-        'bridge.modalDescSpotify': 'أدخل معرف عميل Spotify (Client ID من developer.spotify.com/dashboard) لتفويض قراءة أحدث تشغيلاتك مباشرة من المتصفح.',
-        'bridge.modalTitleYoutube': 'جسر مباشر مع YouTube (Google OAuth)',
-        'bridge.modalDescYoutube': 'أدخل معرف عميل Google OAuth (مع تفعيل YouTube Data API v3) لاستيراد مقاطع الموسيقى التي أعجبتك.',
-        'bridge.modalTitleApple': 'جسر مباشر مع Apple Music (MusicKit JS)',
-        'bridge.modalDescApple': 'أدخل رمز مطور Apple Music (JWT) لربط MusicKit JS واستيراد أحدث المقاطع التي استمعت إليها.',
-        'bridge.labelClientId': 'معرف العميل (Client ID)',
-        'bridge.labelDevToken': 'رمز المطور (Developer Token JWT)',
-        'bridge.missingCred': 'يرجى إدخال بيانات صالحة',
-        'bridge.syncSuccess': 'تمت مزامنة +{count} تشغيل من {platform}',
-        'bridge.syncEmpty': 'متصل، لا توجد تشغيلات جديدة في {platform}',
-        'bridge.syncError': 'خطأ أثناء المزامنة مع {platform}',
-        'bridge.disconnectedToast': 'تم فصل {platform}'
+        'bridge.title': 'احصل على سجلك',
+        'bridge.sub': 'افتح صفحة كل منصة ونزّل بياناتك ثم أفلت ملف ZIP بالأسفل.',
+        'bridge.spotifyDesc': 'افتح خصوصية Spotify لتنزيل حزمة الحساب',
+        'bridge.appleDesc': 'افتح privacy.apple.com لطلب بيانات Apple Music',
+        'bridge.youtubeDesc': 'افتح Google Takeout لتنزيل watch-history.json',
+        'bridge.amazonDesc': 'افتح خصوصية Amazon لطلب بياناتك',
+        'bridge.ready': 'بوابة رسمية',
+        'bridge.loginSpotify': 'فتح خصوصية Spotify ↗',
+        'bridge.loginApple': 'فتح خصوصية Apple ↗',
+        'bridge.loginYoutube': 'فتح Google Takeout ↗',
+        'bridge.loginAmazon': 'فتح خصوصية Amazon ↗',
+        'bridge.directToast': 'في {platform} نزّل السجل وأفلته في المستورد بالأسفل.'
       }
     };
 
@@ -861,13 +793,9 @@
       if (reRender && typeof state !== 'undefined' && state.lastAnalytics) {
         updateYearDropdown();
         renderAll();
-        if (typeof updateBridgeUI === 'function') updateBridgeUI();
       }
     }
 
-    // ----------------------------------------------------------------------------
-    // 1. CONFIGURACIÓN DE PLATAFORMAS Y COLORES OFICIALES
-    // ----------------------------------------------------------------------------
     const PLATFORMS = {
       spotify: { name: 'Spotify', color: '#1DB954', badgeBg: 'bg-[#1DB954]/15 text-[#1DB954]' },
       apple:   { name: 'Apple Music', color: '#FA243C', badgeBg: 'bg-[#FA243C]/15 text-[#FA243C]' },
@@ -875,9 +803,6 @@
       amazon:  { name: 'Amazon Music', color: '#00A8E1', badgeBg: 'bg-[#00A8E1]/15 text-[#00A8E1]' }
     };
 
-    // ----------------------------------------------------------------------------
-    // 2. BASE DE DATOS LOCAL INDEXEDDB CON DEDUPLICACIÓN
-    // ----------------------------------------------------------------------------
     const DB_NAME = 'OmniPulseVaultDB';
     const DB_VERSION = 2;
     const STORE_NAME = 'plays';
@@ -962,9 +887,6 @@
       }
     }
 
-    // ----------------------------------------------------------------------------
-    // 2B. RESOLUCIÓN DE IMÁGENES REALES DE ARTISTAS (ITUNES SEARCH API + CACHÉ)
-    // ----------------------------------------------------------------------------
     const artistImageCache = new Map();       // artistKey -> string (URL) | null
     const artistImageLoadedDom = new Set();  // artistKey -> marcado cuando ya cargó <img>
     const artistImagePending = new Set();    // artistKey -> petición en curso
@@ -973,13 +895,25 @@
       return String(name || '').toLowerCase().trim();
     }
 
-    /**
-     * Consulta la API pública de iTunes Search (sin API key ni CORS bloqueante)
-     * para obtener una carátula/imagen de alta resolución del artista o su tema principal.
-     */
+    const ARTWORK_PREF_KEY = 'omnipulse_artwork';
+
+    function artworkLookupsEnabled() {
+      try { return localStorage.getItem(ARTWORK_PREF_KEY) === '1'; } catch (_) { return false; }
+    }
+
+    function isAllowedArtworkUrl(url) {
+      try {
+        const parsed = new URL(String(url || ''));
+        return parsed.protocol === 'https:' && (parsed.hostname === 'mzstatic.com' || parsed.hostname.endsWith('.mzstatic.com'));
+      } catch (_) {
+        return false;
+      }
+    }
+
     async function fetchArtistArtwork(artistName, trackTitle = '') {
       const key = normalizeArtistKey(artistName);
       if (!key) return null;
+      if (state.demo || !artworkLookupsEnabled()) return null;
       if (artistImageCache.has(key)) return artistImageCache.get(key);
       if (artistImagePending.has(key)) return null;
 
@@ -993,18 +927,17 @@
 
         let artworkUrl = null;
         if (Array.isArray(data.results) && data.results.length > 0) {
-          // Priorizar coincidencia por nombre de artista si existe
           const match = data.results.find(r =>
             String(r.artistName || '').toLowerCase().includes(key)
           ) || data.results[0];
 
           const rawArt = match.artworkUrl100 || match.artworkUrl60 || '';
           if (rawArt) {
-            // Solicitar resolución 600x600 en lugar de 100x100
             artworkUrl = rawArt.replace(/\/[0-9]+x[0-9]+bb\./, '/600x600bb.');
           }
         }
 
+        if (artworkUrl && !isAllowedArtworkUrl(artworkUrl)) artworkUrl = null;
         artistImageCache.set(key, artworkUrl);
         if (artworkUrl && vault.db) {
           await vault.saveImage(key, artworkUrl);
@@ -1018,11 +951,8 @@
       }
     }
 
-    /**
-     * Dispara la carga en segundo plano de las imágenes de los artistas principales
-     * visibles y redibuja cuando llega una nueva imagen.
-     */
     function prefetchVisibleArtistImages(artistsList, limit = 15) {
+      if (!artworkLookupsEnabled()) return;
       const candidates = (artistsList || []).slice(0, limit);
       for (const art of candidates) {
         const key = normalizeArtistKey(art.name);
@@ -1036,15 +966,11 @@
       }
     }
 
-    /**
-     * Crea un objeto HTMLImageElement precargado para dibujarlo en Canvas HD
-     * sin provocar bloqueos ni re-renderizados infinitos.
-     */
     function getCanvasArtworkImage(artistName) {
       const key = normalizeArtistKey(artistName);
       const url = artistImageCache.get(key);
-      if (!url) {
-        if (!artistImageCache.has(key) && !artistImagePending.has(key)) {
+      if (!url || !isAllowedArtworkUrl(url)) {
+        if (artworkLookupsEnabled() && !artistImageCache.has(key) && !artistImagePending.has(key)) {
           fetchArtistArtwork(artistName).then((found) => {
             if (found) renderWrappedCanvas();
           });
@@ -1076,7 +1002,7 @@
       const initials = String(artistName || '♪').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '♪';
       const imgUrl = artistImageCache.get(key);
 
-      if (imgUrl) {
+      if (imgUrl && isAllowedArtworkUrl(imgUrl)) {
         const alreadyLoaded = artistImageLoadedDom.has(key);
         return `
           <div class="relative ${sizeClass} ${roundedClass} overflow-hidden flex-shrink-0 bg-zinc-800 border border-white/10">
@@ -1107,9 +1033,6 @@
       renderAll();
     };
 
-    // ----------------------------------------------------------------------------
-    // 3. PARSERS UNIVERSALES (JSON SPOTIFY/YOUTUBE/AMAZON + CSV APPLE/AMAZON)
-    // ----------------------------------------------------------------------------
     function hashString(str) {
       let h = 0;
       for (let i = 0; i < str.length; i++) {
@@ -1124,9 +1047,6 @@
       return `${platform}_${ts}_${hashString(cleanT)}`;
     }
 
-    /**
-     * Parser CSV robusto que soporta comillas dobles escapadas y comas internas
-     */
     function parseCSV(text) {
       const rows = [];
       let currentRow = [];
@@ -1175,9 +1095,6 @@
       });
     }
 
-    /**
-     * Inferencia ligera de género musical para enriquecer visualización cuando el archivo no trae género
-     */
     function inferGenre(artist, title, rawGenre = '') {
       if (rawGenre && rawGenre.trim()) return rawGenre.trim().toLowerCase();
       const text = `${artist} ${title}`.toLowerCase();
@@ -1189,9 +1106,13 @@
       return 'eclectic / mixes';
     }
 
-    /**
-     * Normalizador universal para arrays procedentes de JSON o CSV
-     */
+    function isWatchActivity(item, rawTitle) {
+      if (/^(Searched for|Has buscado|Liked|Disliked|Saved|Subscribed to|Commented on|Te ha gustado|Has guardado|Te has suscrito a)\s+/i.test(rawTitle)) return false;
+      if (Array.isArray(item.details) && item.details.some(d => /Google Ads|anuncios de Google/i.test(d?.name || ''))) return false;
+      const controls = Array.isArray(item.activityControls) ? item.activityControls.map(String) : [];
+      return !(controls.length && controls.every(c => /search history|historial de búsqueda|Suchverlauf/i.test(c)));
+    }
+
     function normalizeRecords(rawItems, fileName = '') {
       if (!Array.isArray(rawItems)) return [];
       const results = [];
@@ -1200,7 +1121,23 @@
       for (const item of rawItems) {
         if (!item || typeof item !== 'object') continue;
 
-        // 1. SPOTIFY EXTENDED HISTORY (`ts`, `master_metadata_track_name`, `ms_played`)
+        if (item.platform && item.title && item.artist && item.ts != null && (item.ms != null || item.id)) {
+          const platform = String(item.platform);
+          const ts = Number(item.ts);
+          if (['spotify', 'apple', 'youtube', 'amazon'].includes(platform) && !isNaN(ts)) {
+            results.push({
+              id: item.id || buildDedupeId(platform, ts, item.title),
+              platform,
+              title: String(item.title).trim(),
+              artist: String(item.artist).trim(),
+              genre: item.genre || inferGenre(item.artist, item.title),
+              ts,
+              ms: Number(item.ms || 0)
+            });
+            continue;
+          }
+        }
+
         if ('ts' in item && ('master_metadata_track_name' in item || 'episode_name' in item)) {
           const ms = Number(item.ms_played || 0);
           if (ms < 15000) continue; // Ignorar skips instantáneos (<15s)
@@ -1221,7 +1158,6 @@
           continue;
         }
 
-        // 2. SPOTIFY ACCOUNT DATA BÁSICO (`endTime`, `trackName`, `artistName`, `msPlayed`)
         if ('endTime' in item && 'trackName' in item) {
           const ms = Number(item.msPlayed || 0);
           if (ms < 15000) continue;
@@ -1242,10 +1178,9 @@
           continue;
         }
 
-        // 3. YOUTUBE / YOUTUBE MUSIC TAKEOUT (`title`, `time`, `subtitles`)
         if ('time' in item && 'title' in item && ('header' in item || 'titleUrl' in item)) {
           const rawTitle = String(item.title || '');
-          if (/^(Searched for|Has buscado)\s+/i.test(rawTitle)) continue;
+          if (!isWatchActivity(item, rawTitle)) continue;
 
           const title = rawTitle.replace(/^(Watched|Visto|Has visto|Listened to|Has escuchado)\s+/i, '').trim();
           const artist = (Array.isArray(item.subtitles) && item.subtitles[0]?.name)
@@ -1270,7 +1205,6 @@
           continue;
         }
 
-        // 4. APPLE MUSIC CSV (`Song Name` / `Track Name`, `Artist Name`, `Event Timestamp` / `Date Played`, `Play Duration Milliseconds`)
         if ('Song Name' in item || 'Track Description' in item || 'Content Name' in item || lowerFile.includes('apple')) {
           const title = item['Song Name'] || item['Content Name'] || item['Track Description'] || item['Track Name'];
           const artist = item['Artist Name'] || item['Artist'] || 'Artista Apple Music';
@@ -1298,7 +1232,6 @@
           continue;
         }
 
-        // 5. AMAZON MUSIC CSV / JSON (`Track Name` / `Song Title` / `title`, `Artist Name` / `artist`, `Playback Start` / `timestamp`)
         if ('Playback Start' in item || 'Song Title' in item || 'ASIN' in item || lowerFile.includes('amazon')) {
           const title = item['Song Title'] || item['Track Name'] || item['Title'] || item['title'];
           const artist = item['Artist Name'] || item['Artist'] || item['artist'] || 'Artista Amazon Music';
@@ -1324,13 +1257,11 @@
       return results;
     }
 
-    // ----------------------------------------------------------------------------
-    // 4. ESTADO GLOBAL Y MOTOR ANALÍTICO CON CÁLCULO DE TENDENCIAS
-    // ----------------------------------------------------------------------------
     const vault = new OmniVaultDB();
 
     const state = {
       allRecords: [],
+      demo: false,
       filteredRecords: [],
       previousPeriodRecords: [],
       activeTab: 'overview',
@@ -1386,11 +1317,9 @@
         const yr = d.getFullYear();
         yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
 
-        // Géneros
         const gKey = (r.genre || 'eclectic / mixes').toLowerCase();
         genreMap.set(gKey, (genreMap.get(gKey) || 0) + 1);
 
-        // Artistas
         const aKey = r.artist.toLowerCase();
         let aEntry = artistMap.get(aKey);
         if (!aEntry) {
@@ -1416,7 +1345,6 @@
         subT.plays++;
         subT.ms += (r.ms || 0);
 
-        // Canciones globales
         const tKey = `${r.title.toLowerCase()}|||${aKey}`;
         let tEntry = trackMap.get(tKey);
         if (!tEntry) {
@@ -1529,7 +1457,6 @@
         state.selectedYear = sorted[0];
       }
 
-      // Sincronizar también selector de periodos en OmniPulsed
       const wPeriodSel = document.getElementById('wrappedPeriodSelect');
       if (wPeriodSel) {
         const currentVal = wPeriodSel.value;
@@ -1551,7 +1478,6 @@
       document.getElementById('sidebarTotalCount').textContent = fmtNum(totalVault);
       document.getElementById('importVaultCount').textContent = fmtNum(totalVault);
 
-      // Contadores globales en sidebar
       const globalPlat = { spotify: 0, apple: 0, youtube: 0, amazon: 0 };
       for (const r of state.allRecords) {
         if (globalPlat[r.platform] !== undefined) globalPlat[r.platform]++;
@@ -1561,7 +1487,6 @@
       document.getElementById('count-youtube').textContent = fmtNum(globalPlat.youtube);
       document.getElementById('count-amazon').textContent = fmtNum(globalPlat.amazon);
 
-      // Subtítulos de periodo
       const periodLabels = {
         all: t('period.all'),
         '12m': t('period.12m'),
@@ -1579,7 +1504,6 @@
       const data = state.lastAnalytics;
       if (!data) return;
 
-      // 1. KPIs Superiores con Tendencia
       document.getElementById('kpiPlays').textContent = fmtNum(data.totalPlays);
       const playsTrendEl = document.getElementById('kpiPlaysTrend');
       if (data.playsDelta !== null) {
@@ -1619,13 +1543,10 @@
         document.getElementById('kpiTopPlatBadge').textContent = '—';
       }
 
-      // 2. Cuota por Plataforma
       renderPlatformShare(data.platCounts, data.totalPlays);
 
-      // 3. Cápsulas de Géneros Musicales
       renderGenreCapsules(data.genres, data.totalPlays);
 
-      // 4. Rankings Artistas y Canciones
       const sortedArtists = [...data.artists].sort((a, b) =>
         state.artistOrder === 'minutes' ? b.ms - a.ms || b.plays - a.plays : b.plays - a.plays || b.ms - a.ms
       );
@@ -1640,12 +1561,10 @@
       renderTracksList('overviewTracksList', sortedTracks.slice(0, 6));
       renderTracksList('fullTracksContainer', sortedTracks.slice(0, 50));
 
-      // 5. Gráficas y Reloj Radial 24h
       renderListeningClock(data.hourCounts);
       renderYearlyBars(data.years);
       renderWeekdayBars(data.weekdayCounts);
 
-      // 6. Actualizar generador OmniPulsed
       syncWrappedArtistOptions();
       renderWrappedCanvas();
     }
@@ -1767,9 +1686,6 @@
       }).join('');
     }
 
-    /**
-     * RELOJ RADIAL DE 24 HORAS INTERACTIVO EN SVG
-     */
     function renderListeningClock(hourCounts) {
       const svg = document.getElementById('listeningClockSvg');
       const cx = 160;
@@ -1778,7 +1694,6 @@
       const maxOuterR = 145;
       const maxVal = Math.max(...hourCounts, 1);
 
-      // Encontrar hora pico
       let peakHour = 0;
       let peakVal = 0;
       hourCounts.forEach((val, h) => {
@@ -1793,14 +1708,12 @@
 
       let svgContent = '';
 
-      // Anillos guía concéntricos
       [75, 110, 145].forEach(r => {
         svgContent += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#27272a" stroke-width="1" stroke-dasharray="3 3" />`;
       });
 
-      // 24 gajos horarios (0h arriba a las 12 en punto, sentido horario)
       const sliceAngle = (2 * Math.PI) / 24;
-      const gap = 0.025; // Pequeña separación entre gajos
+      const gap = 0.025;
 
       for (let h = 0; h < 24; h++) {
         const count = hourCounts[h];
@@ -1835,7 +1748,6 @@
         `;
       }
 
-      // Esfera central con marcas horarias 0, 6, 12, 18
       svgContent += `
         <circle cx="${cx}" cy="${cy}" r="${innerR - 2}" fill="#09090b" stroke="#27272a" stroke-width="1.5" />
         <text x="${cx}" y="${cy - 24}" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="800">0</text>
@@ -1904,13 +1816,9 @@
       showToast(t('toast.filterYear', { year }));
     };
 
-    // ----------------------------------------------------------------------------
-    // 6. MODAL DE PERFIL DE ARTISTA
-    // ----------------------------------------------------------------------------
     window.openArtistProfile = function(artistName) {
       if (!state.lastAnalytics) return;
 
-      // Ordenar todos los artistas por reproducciones para obtener posición histórica #1, #2...
       const ranked = [...state.lastAnalytics.artists].sort((a, b) => b.plays - a.plays || b.ms - a.ms);
       const rankIdx = ranked.findIndex(a => a.name.toLowerCase() === artistName.toLowerCase());
       if (rankIdx === -1) return;
@@ -1927,13 +1835,13 @@
       const key = normalizeArtistKey(artist.name);
       const cachedImg = artistImageCache.get(key);
 
-      if (cachedImg) {
+      if (cachedImg && isAllowedArtworkUrl(cachedImg)) {
         avatarEl.innerHTML = `<img src="${escapeHTML(cachedImg)}" alt="${escapeHTML(artist.name)}" class="w-full h-full object-cover" />`;
       } else {
         avatarEl.textContent = initials || '♪';
         const topTrackName = Array.from(artist.tracks.values()).sort((a, b) => b.plays - a.plays)[0]?.title || '';
         fetchArtistArtwork(artist.name, topTrackName).then((foundUrl) => {
-          if (foundUrl && document.getElementById('artistModalName').textContent === artist.name) {
+          if (foundUrl && isAllowedArtworkUrl(foundUrl) && document.getElementById('artistModalName').textContent === artist.name) {
             avatarEl.innerHTML = `<img src="${escapeHTML(foundUrl)}" alt="${escapeHTML(artist.name)}" class="w-full h-full object-cover" />`;
             renderAll();
           }
@@ -1948,13 +1856,11 @@
       document.getElementById('artistModalShare').textContent = `${sharePct}%`;
       document.getElementById('artistModalTracksHeading').textContent = t('artistModal.tracksHeading', { artist: artist.name });
 
-      // Badges de plataformas en cabecera
       const activePlats = Object.entries(artist.platforms).filter(([, c]) => c > 0);
       document.getElementById('artistModalPlatforms').innerHTML = activePlats.map(([k]) =>
         `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${PLATFORMS[k].badgeBg}">${PLATFORMS[k].name}</span>`
       ).join('');
 
-      // Desglose exacto por plataforma
       document.getElementById('artistModalPlatBreakdown').innerHTML = activePlats.map(([k, count]) => `
         <div class="px-3 py-1.5 rounded-xl bg-[#18181c] border border-[#27272a] flex items-center gap-2">
           <span class="w-2 h-2 rounded-full" style="background-color: ${PLATFORMS[k].color}"></span>
@@ -1963,7 +1869,6 @@
         </div>
       `).join('');
 
-      // Top canciones del artista
       const artistTracks = Array.from(artist.tracks.values()).sort((a, b) => b.plays - a.plays);
       document.getElementById('artistModalTopTracks').innerHTML = artistTracks.slice(0, 10).map((track, i) => {
         const tMins = Math.round(track.ms / 60000);
@@ -1982,7 +1887,6 @@
 
       document.getElementById('artistProfileModal').classList.remove('hidden');
 
-      // Vincular botón directo a OmniPulsed para este artista
       const createBtn = document.getElementById('artistModalCreateWrappedBtn');
       createBtn.onclick = () => {
         document.getElementById('artistProfileModal').classList.add('hidden');
@@ -2007,9 +1911,6 @@
       };
     };
 
-    // ----------------------------------------------------------------------------
-    // 7B. MOTOR GENERADOR DE TARJETAS OMNIPULSED (HTML5 CANVAS HD 1080px)
-    // ----------------------------------------------------------------------------
     function getWrappedPeriodRecords() {
       const now = Date.now();
       const DAY = 24 * 60 * 60 * 1000;
@@ -2104,7 +2005,6 @@
 
       document.getElementById('wrappedDimensionsBadge').textContent = `${W} × ${H} px`;
 
-      // Paletas de temas
       const themes = {
         emerald: {
           bgTop: '#052e16',
@@ -2136,7 +2036,6 @@
       };
       const T = themes[state.wrapped.theme] || themes.emerald;
 
-      // Fondo degradado + círculos decorativos estilo Wrapped
       const grad = ctx.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, T.bgTop);
       grad.addColorStop(0.48, T.bgMid);
@@ -2144,7 +2043,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Resplandores radiales
       const glow1 = ctx.createRadialGradient(W * 0.85, H * 0.15, 20, W * 0.85, H * 0.15, 480);
       glow1.addColorStop(0, T.accentSoft);
       glow1.addColorStop(1, 'transparent');
@@ -2157,11 +2055,9 @@
       ctx.fillStyle = glow2;
       ctx.fillRect(0, 0, W, H);
 
-      // Cabecera Logo OmniPulse + Etiqueta Periodo
       const pad = 72;
       const topY = isStory ? 96 : 64;
 
-      // Emblema logo OmniPulse en Canvas
       drawRoundRect(ctx, pad, topY, 56, 56, 16);
       ctx.fillStyle = '#121216';
       ctx.fill();
@@ -2193,7 +2089,6 @@
       ctx.textAlign = 'left';
       ctx.fillText('OmniPulsed', pad + 72, topY + 39);
 
-      // Pill Periodo derecha
       const { records, periodLabel } = getWrappedPeriodRecords();
       ctx.font = '800 22px Inter, system-ui, sans-serif';
       const badgeW = ctx.measureText(periodLabel).width + 44;
@@ -2222,9 +2117,6 @@
         .filter(([, c]) => c > 0)
         .map(([k]) => PLATFORMS[k].name);
 
-      // ========================================================================
-      // RENDER MODO 1: ARTISTA DESTACADO (#1 O ELEGIDO)
-      // ========================================================================
       if (state.wrapped.mode === 'artist') {
         const rankedArtists = [...analytics.artists].sort((a, b) => b.plays - a.plays || b.ms - a.ms);
         const artistIdx = rankedArtists.findIndex(a => a.name.toLowerCase() === state.wrapped.selectedArtist.toLowerCase());
@@ -2239,7 +2131,6 @@
         const mainPlatName = (topPlatEntry && topPlatEntry[1] > 0) ? PLATFORMS[topPlatEntry[0]].name : t('wrapped.canvasMultiPlat');
         const topArtistTrack = Array.from(artist.tracks.values()).sort((a, b) => b.plays - a.plays || b.ms - a.ms)[0] || null;
 
-        // Avatar Gigante con Imagen Real o Iniciales
         const avatarSize = isStory ? 260 : 170;
         const avatarY = isStory ? 260 : 175;
         const initials = artist.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -2269,7 +2160,6 @@
         ctx.lineWidth = 4;
         ctx.stroke();
 
-        // Badge TOP LISTENER
         const badgeY = avatarY + avatarSize + (isStory ? 56 : 36);
         const listenerText = rankPos === 1 ? t('wrapped.canvasRank1') : t('wrapped.canvasRankN', { pos: rankPos });
         ctx.font = '900 24px Inter, system-ui, sans-serif';
@@ -2280,13 +2170,11 @@
         ctx.fillStyle = '#09090b';
         ctx.fillText(listenerText, W / 2, badgeY + 33);
 
-        // Nombre del Artista
         const nameY = badgeY + (isStory ? 115 : 85);
         ctx.fillStyle = '#ffffff';
         ctx.font = `900 ${isStory ? 76 : 58}px Inter, system-ui, sans-serif`;
         ctx.fillText(truncateCanvasText(ctx, artist.name, W - pad * 2), W / 2, nameY);
 
-        // Grid 2x2 de Estadísticas del Artista
         const gridY = nameY + (isStory ? 75 : 44);
         const gap = 24;
         const boxW = (W - pad * 2 - gap) / 2;
@@ -2322,7 +2210,6 @@
           ctx.fillText(box.lbl, bx + 32, by + (isStory ? 152 : 112));
         });
 
-        // Tarjeta Canción #1 de este artista
         if (topArtistTrack) {
           const trackBoxY = gridY + 2 * (boxH + gap) + 8;
           const trackBoxH = isStory ? 165 : 120;
@@ -2348,10 +2235,7 @@
         }
 
       } else {
-        // ======================================================================
-        // RENDER MODO 2: TOP 5 O TOP 10 (ARTISTAS O CANCIONES)
-        // ======================================================================
-        const countLimit = state.wrapped.topCount; // 5 o 10
+        const countLimit = state.wrapped.topCount;
         const isArtistsCat = state.wrapped.topCategory === 'artists';
 
         const titleY = isStory ? 235 : 172;
@@ -2379,14 +2263,12 @@
           ctx.lineWidth = idx === 0 ? 3 : 1.5;
           ctx.stroke();
 
-          // Número de posición
           ctx.textAlign = 'left';
           ctx.fillStyle = idx < 3 ? T.accent : '#a1a1aa';
           const numFontSize = countLimit === 10 ? (isStory ? 34 : 24) : (isStory ? 46 : 32);
           ctx.font = `900 ${numFontSize}px Inter, system-ui, sans-serif`;
           ctx.fillText(`#${idx + 1}`, pad + 28, ry + rowH * 0.65);
 
-          // Nombre principal y subtítulo
           const primaryText = isArtistsCat ? item.name : item.title;
           const minsVal = Math.round(item.ms / 60000);
           const rightStat = `${fmtNum(item.plays)}x${minsVal > 0 ? ` · ${fmtNum(minsVal)}m` : ''}`;
@@ -2410,7 +2292,6 @@
             ctx.fillText(truncateCanvasText(ctx, primaryText, maxTextW), textStartX, ry + rowH * 0.64);
           }
 
-          // Estadística derecha
           ctx.textAlign = 'right';
           ctx.fillStyle = T.accent;
           ctx.font = `800 ${countLimit === 10 ? (isStory ? 24 : 18) : (isStory ? 28 : 22)}px Inter, system-ui, sans-serif`;
@@ -2418,7 +2299,6 @@
         });
       }
 
-      // PIE DE TARJETA UNIFICADO (RESUMEN MINUTOS + PLATAFORMAS + MARCA)
       const footerY = H - (isStory ? 140 : 88);
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       ctx.lineWidth = 2;
@@ -2486,12 +2366,161 @@
       }, 'image/png');
     }
 
-    // ----------------------------------------------------------------------------
-    // 8. PROCESADOR DE ARCHIVOS SUBIDOS (JSON + CSV)
-    // ----------------------------------------------------------------------------
+    const MAX_IMPORT_FILE_BYTES = 80 * 1024 * 1024;
+    const MAX_IMPORT_RECORDS = 400000;
+
+    const ZIP_LIMITS = { packed: 300 * 1024 * 1024, entry: 80 * 1024 * 1024, total: 400 * 1024 * 1024 };
+
+    async function inflateEntry(blob, limit) {
+      const reader = blob.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const chunks = [];
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > limit) {
+          await reader.cancel();
+          throw new Error('ZIP demasiado grande');
+        }
+        chunks.push(value);
+      }
+      return new Blob(chunks);
+    }
+
+    async function readZip(blob, wanted, depth = 0, budget = { left: ZIP_LIMITS.total }) {
+      if (blob.size > ZIP_LIMITS.packed) throw new Error('ZIP demasiado grande');
+      const tailStart = Math.max(0, blob.size - 65557);
+      const tail = new DataView(await blob.slice(tailStart).arrayBuffer());
+      let end = tail.byteLength - 22;
+      while (end >= 0 && tail.getUint32(end, true) !== 0x06054b50) end--;
+      if (end < 0) throw new Error('ZIP no válido');
+
+      const count = tail.getUint16(end + 10, true);
+      const dirSize = tail.getUint32(end + 12, true);
+      const dirStart = tail.getUint32(end + 16, true);
+      const dir = new DataView(await blob.slice(dirStart, dirStart + dirSize).arrayBuffer());
+      const files = [];
+
+      for (let i = 0, p = 0; i < count; i++) {
+        if (p + 46 > dir.byteLength || dir.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP no válido');
+        const flags = dir.getUint16(p + 8, true);
+        const method = dir.getUint16(p + 10, true);
+        const packed = dir.getUint32(p + 20, true);
+        const nameLen = dir.getUint16(p + 28, true);
+        const start = dir.getUint32(p + 42, true);
+        const name = new TextDecoder().decode(new Uint8Array(dir.buffer, p + 46, nameLen));
+        p += 46 + nameLen + dir.getUint16(p + 30, true) + dir.getUint16(p + 32, true);
+
+        const nested = depth < 1 && /\.zip$/i.test(name);
+        if ((flags & 1) || (!nested && !wanted(name)) || (method !== 0 && method !== 8)) continue;
+
+        const local = new DataView(await blob.slice(start, start + 30).arrayBuffer());
+        const from = start + 30 + local.getUint16(26, true) + local.getUint16(28, true);
+        const body = blob.slice(from, from + packed);
+        const limit = Math.min(ZIP_LIMITS.entry, budget.left);
+        if (method === 0 && packed > limit) throw new Error('ZIP demasiado grande');
+        const content = method === 8 ? await inflateEntry(body, limit) : body;
+        budget.left -= content.size;
+        if (nested) files.push(...await readZip(content, wanted, depth + 1, budget));
+        else files.push(new File([content], name.split('/').pop()));
+      }
+      return files;
+    }
+
+    function isHistoryFile(name) {
+      return /\.(json|csv)$/i.test(name)
+        && /(streaming.?history|endsong|watch.?history|historial|my.?activity|mi.?actividad|play activity|omnipulse|amazon|listening|playback)/i.test(name);
+    }
+
+    async function expandFiles(fileList) {
+      const out = [];
+      for (const file of Array.from(fileList || [])) {
+        if (!/\.zip$/i.test(file.name)) {
+          out.push(file);
+          continue;
+        }
+        try {
+          const inside = await readZip(file, isHistoryFile);
+          if (!inside.length) throw new Error('ZIP sin historial');
+          out.push(...inside);
+        } catch (err) {
+          console.error('Error leyendo ZIP:', file.name, err);
+          showToast(t('toast.importError', { name: file.name }), 'error');
+        }
+      }
+      return out;
+    }
+
+    const DEMO_ARTISTS = [
+      ['Luna Vértice', 'synth pop', ['Neón en la lluvia', 'Doble órbita', 'Cristal líquido', 'Última parada']],
+      ['Circuito Norte', 'electronic / house', ['Pulso 128', 'Cinta magnética', 'Amanecer digital', 'Frecuencia baja']],
+      ['The Paper Comets', 'alt rock / indie', ['Slow Gravity', 'Rooftop Radio', 'Letters to June', 'Static Hearts']],
+      ['Mar de Fondo', 'alt rock / indie', ['Marea alta', 'Postales', 'Sal y ceniza']],
+      ['Nova Kaito', 'electronic / house', ['Glass Arcade', 'Midnight Loop', 'Pixel Bloom']],
+      ['Bruma Sur', 'urbano / latin', ['Calor de barrio', 'Sin señal', 'Vuelta y vuelta']],
+      ['Ada Lindgren', 'pop / r&b', ['Soft Landing', 'Velvet Hours', 'Undertow']],
+      ['Tercer Turno', 'urbano / latin', ['Turno de noche', 'Lo que queda']],
+      ['Ocho Mundos', 'eclectic / mixes', ['Mapa sin nombre', 'Viaje corto']],
+      ['Velvet Antenna', 'pop / r&b', ['Signal Lost', 'Golden Static']],
+      ['Los Faros', 'alt rock / indie', ['Niebla', 'Costa oeste']],
+      ['Orbit & Co.', 'synth pop', ['Weekend Satellites', 'Blue Module']]
+    ];
+    const DEMO_HOURS = [8, 8, 9, 13, 14, 17, 18, 18, 19, 20, 21, 21, 22, 22, 23, 0];
+    const DEMO_PLATFORMS = ['spotify', 'spotify', 'spotify', 'spotify', 'youtube', 'youtube', 'apple', 'apple', 'amazon'];
+
+    function demoRandom(seed) {
+      return () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+    }
+
+    function buildDemoRecords() {
+      const random = demoRandom(2026);
+      const pick = (list, bias = 1) => list[Math.floor(Math.pow(random(), bias) * list.length)];
+      const now = Date.now();
+      return Array.from({ length: 2400 }, () => {
+        const [artist, genre, titles] = pick(DEMO_ARTISTS, 1.8);
+        const title = pick(titles, 1.5);
+        const platform = pick(DEMO_PLATFORMS);
+        const date = new Date(now - Math.floor(Math.pow(random(), 1.3) * 730) * 24 * 60 * 60 * 1000);
+        date.setHours(pick(DEMO_HOURS), Math.floor(random() * 60), Math.floor(random() * 60), 0);
+        const ts = date.getTime() > now ? date.getTime() - 24 * 60 * 60 * 1000 : date.getTime();
+        return { id: buildDedupeId(platform, ts, title), platform, title, artist, genre, ts, ms: 150000 + Math.floor(random() * 110000) };
+      });
+    }
+
+    function toggleDemoUI() {
+      document.getElementById('demoBanner').classList.toggle('hidden', !state.demo);
+      document.getElementById('openDemoImportBtn').classList.toggle('hidden', state.demo);
+    }
+
+    function startDemo() {
+      state.demo = true;
+      state.allRecords = buildDemoRecords();
+      toggleDemoUI();
+      updateYearDropdown();
+      applyFiltersAndCompute();
+      switchTab('overview');
+      window.scrollTo(0, 0);
+    }
+
+    async function exitDemo() {
+      if (!state.demo) return;
+      const saved = await vault.getAll();
+      state.demo = false;
+      state.allRecords = saved;
+      document.getElementById('artistProfileModal').classList.add('hidden');
+      toggleDemoUI();
+      updateYearDropdown();
+      applyFiltersAndCompute();
+    }
+
     async function processUploadedFiles(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
+      const files = await expandFiles(fileList);
+      if (!files.length) return 0;
+      await exitDemo();
 
       const progressBox = document.getElementById('importProgressBox');
       const statusLabel = document.getElementById('importStatusLabel');
@@ -2510,15 +2539,23 @@
         progressFill.style.width = `${pct}%`;
 
         try {
+          if (file.size > MAX_IMPORT_FILE_BYTES) {
+            showToast(t('toast.fileTooLarge', { name: file.name }), 'error');
+            continue;
+          }
           const text = await file.text();
           let rawData = [];
           if (file.name.toLowerCase().endsWith('.csv')) {
             rawData = parseCSV(text);
           } else {
             const parsedJson = JSON.parse(text);
-            rawData = Array.isArray(parsedJson) ? parsedJson : (parsedJson.items || parsedJson.history || []);
+            rawData = Array.isArray(parsedJson) ? parsedJson : (parsedJson.items || parsedJson.history || parsedJson.records || []);
           }
           const normalized = normalizeRecords(rawData, file.name);
+          if (allNormalized.length + normalized.length > MAX_IMPORT_RECORDS) {
+            showToast(t('toast.tooManyRecords'), 'error');
+            break;
+          }
           allNormalized = allNormalized.concat(normalized);
         } catch (err) {
           console.error('Error importando archivo:', file.name, err);
@@ -2542,6 +2579,7 @@
       statusLabel.textContent = t('import.done');
       summaryLog.textContent = t('import.summary', { count: fmtNum(allNormalized.length), files: files.length });
       showToast(t('toast.imported', { count: fmtNum(allNormalized.length) }));
+      return allNormalized.length;
     }
 
     const VALID_TABS = new Set(['overview', 'charts', 'artists', 'omnipulsed', 'import']);
@@ -2596,468 +2634,21 @@
       }, 3000);
     }
 
-    // ----------------------------------------------------------------------------
-    // 8B. PUENTE DE CONEXIÓN DIRECTA A PLATAFORMAS (OAUTH PKCE / MUSICKIT / API)
-    // ----------------------------------------------------------------------------
-    const BRIDGE_KEYS = {
-      spotifyClientId: 'op_bridge_spotify_cid',
-      spotifyToken: 'op_bridge_spotify_token',
-      spotifyExp: 'op_bridge_spotify_exp',
-      spotifyVerifier: 'op_bridge_spotify_verifier',
-      youtubeClientId: 'op_bridge_yt_cid',
-      youtubeToken: 'op_bridge_yt_token',
-      youtubeExp: 'op_bridge_yt_exp',
-      appleDevToken: 'op_bridge_apple_dev',
-      appleUserToken: 'op_bridge_apple_user',
-      oauthState: 'op_bridge_oauth_state'
-    };
-
-    let activeBridgePlatform = null;
-
-    function getBridgeRedirectUri() {
-      return window.location.origin + window.location.pathname;
-    }
-
-    function generateCodeVerifier(length = 64) {
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
-      const arr = new Uint8Array(length);
-      crypto.getRandomValues(arr);
-      return Array.from(arr, x => chars[x % chars.length]).join('');
-    }
-
-    function createOAuthState(provider) {
-      const value = `${provider}.${generateCodeVerifier(32)}`;
-      try { sessionStorage.setItem(BRIDGE_KEYS.oauthState, value); } catch (_) {}
-      return value;
-    }
-
-    function consumeOAuthState(provider, received) {
-      let expected = null;
-      try {
-        expected = sessionStorage.getItem(BRIDGE_KEYS.oauthState);
-        sessionStorage.removeItem(BRIDGE_KEYS.oauthState);
-      } catch (_) {}
-      return Boolean(received && expected && received === expected && received.startsWith(`${provider}.`));
-    }
-
-    async function sha256Base64Url(plain) {
-      const data = new TextEncoder().encode(plain);
-      const hash = await crypto.subtle.digest('SHA-256', data);
-      return btoa(String.fromCharCode(...new Uint8Array(hash)))
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/, '');
-    }
-
-    function isBridgeConnected(plat) {
-      const now = Date.now();
-      if (plat === 'spotify') {
-        const tok = localStorage.getItem(BRIDGE_KEYS.spotifyToken);
-        const exp = Number(localStorage.getItem(BRIDGE_KEYS.spotifyExp) || 0);
-        return Boolean(tok && (!exp || exp > now));
-      }
-      if (plat === 'youtube') {
-        const tok = localStorage.getItem(BRIDGE_KEYS.youtubeToken);
-        const exp = Number(localStorage.getItem(BRIDGE_KEYS.youtubeExp) || 0);
-        return Boolean(tok && (!exp || exp > now));
-      }
-      if (plat === 'apple') {
-        return Boolean(localStorage.getItem(BRIDGE_KEYS.appleUserToken) && localStorage.getItem(BRIDGE_KEYS.appleDevToken));
-      }
-      return false;
-    }
-
-    function updateBridgeUI() {
-      ['spotify', 'apple', 'youtube'].forEach(plat => {
-        const connected = isBridgeConnected(plat);
-        const statusEl = document.getElementById(`bridgeStatus-${plat}`);
-        const directEl = document.getElementById(`bridgeDirect-${plat}`);
-        const connectBtn = document.getElementById(`bridgeConnect-${plat}`);
-        const syncBtn = document.getElementById(`bridgeSync-${plat}`);
-        const discBtn = document.getElementById(`bridgeDisconnect-${plat}`);
-        if (!statusEl || !connectBtn || !syncBtn || !discBtn) return;
-
-        if (connected) {
-          statusEl.textContent = t('bridge.connected');
-          statusEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1DB954]/20 text-[#1DB954]';
-          if (directEl) directEl.classList.add('hidden');
-          connectBtn.classList.add('hidden');
-          syncBtn.classList.remove('hidden');
-          discBtn.classList.remove('hidden');
-        } else {
-          statusEl.textContent = t('bridge.ready');
-          const badgeColors = {
-            spotify: 'bg-[#1DB954]/15 text-[#1DB954]',
-            apple: 'bg-[#FA243C]/15 text-[#FA243C]',
-            youtube: 'bg-[#FF0000]/15 text-[#FF0000]'
-          };
-          statusEl.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColors[plat] || 'bg-zinc-800 text-zinc-400'}`;
-          if (directEl) directEl.classList.remove('hidden');
-          connectBtn.classList.remove('hidden');
-          syncBtn.classList.add('hidden');
-          discBtn.classList.add('hidden');
-        }
-      });
-    }
-
-    function openBridgeModal(plat) {
-      activeBridgePlatform = plat;
-      const modal = document.getElementById('bridgeModal');
-      const titleEl = document.getElementById('bridgeModalTitle');
-      const descEl = document.getElementById('bridgeModalDesc');
-      const redirectBox = document.getElementById('bridgeRedirectBox');
-      const redirectText = document.getElementById('bridgeRedirectUriText');
-      const credLabel = document.getElementById('bridgeCredentialLabel');
-      const credInput = document.getElementById('bridgeCredentialInput');
-
-      redirectText.textContent = getBridgeRedirectUri();
-
-      if (plat === 'spotify') {
-        titleEl.textContent = t('bridge.modalTitleSpotify');
-        descEl.textContent = t('bridge.modalDescSpotify');
-        redirectBox.classList.remove('hidden');
-        credLabel.textContent = t('bridge.labelClientId');
-        credInput.value = localStorage.getItem(BRIDGE_KEYS.spotifyClientId) || '';
-        credInput.placeholder = 'e.g. 4a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d';
-      } else if (plat === 'youtube') {
-        titleEl.textContent = t('bridge.modalTitleYoutube');
-        descEl.textContent = t('bridge.modalDescYoutube');
-        redirectBox.classList.remove('hidden');
-        credLabel.textContent = t('bridge.labelClientId');
-        credInput.value = localStorage.getItem(BRIDGE_KEYS.youtubeClientId) || '';
-        credInput.placeholder = 'e.g. 1234567890-abc.apps.googleusercontent.com';
-      } else if (plat === 'apple') {
-        titleEl.textContent = t('bridge.modalTitleApple');
-        descEl.textContent = t('bridge.modalDescApple');
-        redirectBox.classList.add('hidden');
-        credLabel.textContent = t('bridge.labelDevToken');
-        credInput.value = localStorage.getItem(BRIDGE_KEYS.appleDevToken) || '';
-        credInput.placeholder = 'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6...';
-      }
-
-      modal.classList.remove('hidden');
-    }
-
-    async function connectSpotifyPKCE(clientId) {
-      const verifier = generateCodeVerifier();
-      const challenge = await sha256Base64Url(verifier);
-      localStorage.setItem(BRIDGE_KEYS.spotifyClientId, clientId);
-      localStorage.setItem(BRIDGE_KEYS.spotifyVerifier, verifier);
-
-      const params = new URLSearchParams({
-        client_id: clientId,
-        response_type: 'code',
-        redirect_uri: getBridgeRedirectUri(),
-        code_challenge_method: 'S256',
-        code_challenge: challenge,
-        scope: 'user-read-recently-played',
-        state: createOAuthState('spotify_pkce')
-      });
-      window.location.assign(`https://accounts.spotify.com/authorize?${params.toString()}`);
-    }
-
-    function connectYouTubeOAuth(clientId) {
-      localStorage.setItem(BRIDGE_KEYS.youtubeClientId, clientId);
-      const params = new URLSearchParams({
-        client_id: clientId,
-        redirect_uri: getBridgeRedirectUri(),
-        response_type: 'token',
-        scope: 'https://www.googleapis.com/auth/youtube.readonly',
-        state: createOAuthState('youtube_oauth'),
-        include_granted_scopes: 'true'
-      });
-      window.location.assign(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
-    }
-
-    function loadScriptOnce(src) {
-      return new Promise((resolve, reject) => {
-        if (document.querySelector(`script[src="${src}"]`)) return resolve();
-        const s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
-      });
-    }
-
-    async function connectAppleMusicKit(devToken) {
-      try {
-        localStorage.setItem(BRIDGE_KEYS.appleDevToken, devToken);
-        await loadScriptOnce('https://js-cdn.music.apple.com/musickit/v3/musickit.js');
-        if (!window.MusicKit) throw new Error('MusicKit unavailable');
-        await window.MusicKit.configure({
-          developerToken: devToken,
-          app: { name: 'OmniPulse', build: '1.0' }
-        });
-        const music = window.MusicKit.getInstance();
-        const userToken = await music.authorize();
-        if (!userToken) throw new Error('Authorization cancelled');
-        localStorage.setItem(BRIDGE_KEYS.appleUserToken, userToken);
-        document.getElementById('bridgeModal').classList.add('hidden');
-        updateBridgeUI();
-        await syncAppleRecent();
-      } catch (err) {
-        console.error('Apple MusicKit error:', err);
-        showToast(t('bridge.syncError', { platform: 'Apple Music' }), 'error');
-      }
-    }
-
-    async function syncSpotifyRecent() {
-      const token = localStorage.getItem(BRIDGE_KEYS.spotifyToken);
-      if (!token) return;
-      try {
-        const resp = await fetch('https://api.spotify.com/v1/me/player/recently-played?limit=50', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (resp.status === 401) {
-          localStorage.removeItem(BRIDGE_KEYS.spotifyToken);
-          updateBridgeUI();
-          showToast(t('bridge.syncError', { platform: 'Spotify' }), 'error');
-          return;
-        }
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        const records = (data.items || []).map(item => {
-          const track = item.track || {};
-          const title = track.name || '';
-          const artist = (track.artists && track.artists[0]?.name) || 'Artista Spotify';
-          const ts = Date.parse(item.played_at);
-          const ms = Number(track.duration_ms || 180000);
-          if (!title || isNaN(ts)) return null;
-          return {
-            id: buildDedupeId('spotify', ts, title),
-            platform: 'spotify',
-            title: title.trim(),
-            artist: artist.trim(),
-            genre: inferGenre(artist, title),
-            ts,
-            ms
-          };
-        }).filter(Boolean);
-
-        if (records.length) {
-          await vault.upsertMany(records);
-          state.allRecords = await vault.getAll();
-          updateYearDropdown();
-          applyFiltersAndCompute();
-          showToast(t('bridge.syncSuccess', { count: fmtNum(records.length), platform: 'Spotify' }));
-        } else {
-          showToast(t('bridge.syncEmpty', { platform: 'Spotify' }));
-        }
-      } catch (err) {
-        console.error('Spotify sync error:', err);
-        showToast(t('bridge.syncError', { platform: 'Spotify' }), 'error');
-      }
-    }
-
-    function parseIsoDurationMs(iso) {
-      const m = String(iso || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-      if (!m) return 195000;
-      return ((Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0)) * 1000;
-    }
-
-    async function syncYouTubeLiked() {
-      const token = localStorage.getItem(BRIDGE_KEYS.youtubeToken);
-      if (!token) return;
-      try {
-        const resp = await fetch('https://www.googleapis.com/youtube/v3/videos?myRating=like&part=snippet,contentDetails&maxResults=50', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (resp.status === 401) {
-          localStorage.removeItem(BRIDGE_KEYS.youtubeToken);
-          updateBridgeUI();
-          showToast(t('bridge.syncError', { platform: 'YouTube' }), 'error');
-          return;
-        }
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        const records = (data.items || []).map(item => {
-          const sn = item.snippet || {};
-          const title = sn.title || '';
-          const artist = String(sn.channelTitle || 'YouTube').replace(/\s*-\s*Topic$/i, '').trim();
-          const ts = Date.parse(sn.publishedAt) || Date.now();
-          const ms = parseIsoDurationMs(item.contentDetails?.duration);
-          if (!title) return null;
-          return {
-            id: buildDedupeId('youtube', ts, title),
-            platform: 'youtube',
-            title: title.trim(),
-            artist,
-            genre: inferGenre(artist, title),
-            ts,
-            ms
-          };
-        }).filter(Boolean);
-
-        if (records.length) {
-          await vault.upsertMany(records);
-          state.allRecords = await vault.getAll();
-          updateYearDropdown();
-          applyFiltersAndCompute();
-          showToast(t('bridge.syncSuccess', { count: fmtNum(records.length), platform: 'YouTube' }));
-        } else {
-          showToast(t('bridge.syncEmpty', { platform: 'YouTube' }));
-        }
-      } catch (err) {
-        console.error('YouTube sync error:', err);
-        showToast(t('bridge.syncError', { platform: 'YouTube' }), 'error');
-      }
-    }
-
-    async function syncAppleRecent() {
-      const devToken = localStorage.getItem(BRIDGE_KEYS.appleDevToken);
-      const userToken = localStorage.getItem(BRIDGE_KEYS.appleUserToken);
-      if (!devToken || !userToken) return;
-      try {
-        const resp = await fetch('https://api.music.apple.com/v1/me/recent/played/tracks?limit=30', {
-          headers: {
-            Authorization: `Bearer ${devToken}`,
-            'Music-User-Token': userToken
-          }
-        });
-        if (resp.status === 401 || resp.status === 403) {
-          localStorage.removeItem(BRIDGE_KEYS.appleUserToken);
-          updateBridgeUI();
-          showToast(t('bridge.syncError', { platform: 'Apple Music' }), 'error');
-          return;
-        }
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        const now = Date.now();
-        const records = (data.data || []).map((item, idx) => {
-          const attr = item.attributes || {};
-          const title = attr.name || '';
-          const artist = attr.artistName || 'Artista Apple Music';
-          const ms = Number(attr.durationInMillis || 180000);
-          const ts = now - idx * 240000;
-          if (!title) return null;
-          return {
-            id: buildDedupeId('apple', ts, title),
-            platform: 'apple',
-            title: title.trim(),
-            artist: artist.trim(),
-            genre: inferGenre(artist, title, (attr.genreNames && attr.genreNames[0]) || ''),
-            ts,
-            ms
-          };
-        }).filter(Boolean);
-
-        if (records.length) {
-          await vault.upsertMany(records);
-          state.allRecords = await vault.getAll();
-          updateYearDropdown();
-          applyFiltersAndCompute();
-          showToast(t('bridge.syncSuccess', { count: fmtNum(records.length), platform: 'Apple Music' }));
-        } else {
-          showToast(t('bridge.syncEmpty', { platform: 'Apple Music' }));
-        }
-      } catch (err) {
-        console.error('Apple sync error:', err);
-        showToast(t('bridge.syncError', { platform: 'Apple Music' }), 'error');
-      }
-    }
-
-    function disconnectBridge(plat) {
-      if (plat === 'spotify') {
-        localStorage.removeItem(BRIDGE_KEYS.spotifyToken);
-        localStorage.removeItem(BRIDGE_KEYS.spotifyExp);
-        showToast(t('bridge.disconnectedToast', { platform: 'Spotify' }));
-      } else if (plat === 'youtube') {
-        localStorage.removeItem(BRIDGE_KEYS.youtubeToken);
-        localStorage.removeItem(BRIDGE_KEYS.youtubeExp);
-        showToast(t('bridge.disconnectedToast', { platform: 'YouTube' }));
-      } else if (plat === 'apple') {
-        localStorage.removeItem(BRIDGE_KEYS.appleUserToken);
-        showToast(t('bridge.disconnectedToast', { platform: 'Apple Music' }));
-      }
-      updateBridgeUI();
-    }
-
-    async function handleOAuthCallbacks() {
-      const searchParams = new URLSearchParams(window.location.search);
-      const code = searchParams.get('code');
-      const searchState = searchParams.get('state');
-
-      if (code && searchState && searchState.startsWith('spotify_pkce.')) {
-        const clientId = localStorage.getItem(BRIDGE_KEYS.spotifyClientId);
-        const verifier = localStorage.getItem(BRIDGE_KEYS.spotifyVerifier);
-        try {
-          history.replaceState(null, '', window.location.pathname + '#import');
-        } catch (_) {}
-        if (!consumeOAuthState('spotify_pkce', searchState)) {
-          showToast(t('bridge.syncError', { platform: 'Spotify' }), 'error');
-          return;
-        }
-
-        if (clientId && verifier) {
-          try {
-            const body = new URLSearchParams({
-              client_id: clientId,
-              grant_type: 'authorization_code',
-              code,
-              redirect_uri: getBridgeRedirectUri(),
-              code_verifier: verifier
-            });
-            const resp = await fetch('https://accounts.spotify.com/api/token', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: body.toString()
-            });
-            const data = await resp.json();
-            if (data.access_token) {
-              localStorage.setItem(BRIDGE_KEYS.spotifyToken, data.access_token);
-              localStorage.setItem(BRIDGE_KEYS.spotifyExp, String(Date.now() + (Number(data.expires_in || 3600) * 1000)));
-              localStorage.removeItem(BRIDGE_KEYS.spotifyVerifier);
-              await syncSpotifyRecent();
-            } else {
-              showToast(t('bridge.syncError', { platform: 'Spotify' }), 'error');
-            }
-          } catch (err) {
-            console.error('Spotify PKCE token error:', err);
-            showToast(t('bridge.syncError', { platform: 'Spotify' }), 'error');
-          }
-        }
-        return;
-      }
-
-      if (window.location.hash && window.location.hash.includes('access_token=')) {
-        const hashParams = new URLSearchParams(window.location.hash.slice(1));
-        const accessToken = hashParams.get('access_token');
-        const hashState = hashParams.get('state');
-        const expiresIn = Number(hashParams.get('expires_in') || 3600);
-        if (accessToken && hashState && hashState.startsWith('youtube_oauth.')) {
-          try {
-            history.replaceState(null, '', window.location.pathname + '#import');
-          } catch (_) {}
-          if (!consumeOAuthState('youtube_oauth', hashState)) {
-            showToast(t('bridge.syncError', { platform: 'YouTube' }), 'error');
-            return;
-          }
-          localStorage.setItem(BRIDGE_KEYS.youtubeToken, accessToken);
-          localStorage.setItem(BRIDGE_KEYS.youtubeExp, String(Date.now() + expiresIn * 1000));
-          await syncYouTubeLiked();
-        }
-      }
-    }
-
-    // ----------------------------------------------------------------------------
-    // 9. EVENT LISTENERS INICIALES
-    // ----------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', async () => {
       await vault.open();
       const savedImages = await vault.getAllImages();
       for (const imgRec of savedImages) {
-        if (imgRec && imgRec.artistKey && imgRec.url) {
+        if (imgRec && imgRec.artistKey && isAllowedArtworkUrl(imgRec.url)) {
           artistImageCache.set(imgRec.artistKey, imgRec.url);
         }
       }
       state.allRecords = await vault.getAll();
       applyLanguage(currentLang, false);
-      await handleOAuthCallbacks();
+      [localStorage, sessionStorage].forEach(store => {
+        Object.keys(store).filter(key => key.startsWith('op_bridge_')).forEach(key => store.removeItem(key));
+      });
       updateYearDropdown();
       applyFiltersAndCompute();
-      updateBridgeUI();
       switchTab(resolveInitialTab(), false);
 
       document.getElementById('langSelect').addEventListener('change', (e) => {
@@ -3069,17 +2660,18 @@
         if (nextTab !== state.activeTab) switchTab(nextTab, false);
       });
 
-      // Navegación pestañas (Desktop + Móvil inferior)
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
       document.querySelectorAll('[data-jump]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.jump));
       });
+      document.getElementById('openDemoBtn').addEventListener('click', startDemo);
+      document.getElementById('openDemoImportBtn').addEventListener('click', startDemo);
+      document.getElementById('exitDemoBtn').addEventListener('click', exitDemo);
       document.getElementById('goToConnectQuickBtn').addEventListener('click', () => switchTab('import'));
       document.getElementById('goToImportQuickBtn').addEventListener('click', () => switchTab('import'));
 
-      // Puente de Conexión Directa (Spotify / Apple Music / YouTube / Amazon)
       document.querySelectorAll('[data-bridge-direct]').forEach(link => {
         link.addEventListener('click', () => {
           const plat = link.dataset.bridgeDirect;
@@ -3087,40 +2679,6 @@
           showToast(t('bridge.directToast', { platform: platName }));
         });
       });
-      document.querySelectorAll('[data-bridge]').forEach(btn => {
-        btn.addEventListener('click', () => openBridgeModal(btn.dataset.bridge));
-      });
-      document.getElementById('bridgeSync-spotify').addEventListener('click', syncSpotifyRecent);
-      document.getElementById('bridgeSync-youtube').addEventListener('click', syncYouTubeLiked);
-      document.getElementById('bridgeSync-apple').addEventListener('click', syncAppleRecent);
-      document.getElementById('bridgeDisconnect-spotify').addEventListener('click', () => disconnectBridge('spotify'));
-      document.getElementById('bridgeDisconnect-youtube').addEventListener('click', () => disconnectBridge('youtube'));
-      document.getElementById('bridgeDisconnect-apple').addEventListener('click', () => disconnectBridge('apple'));
-
-      const bridgeModal = document.getElementById('bridgeModal');
-      document.getElementById('closeBridgeModalBtn').addEventListener('click', () => bridgeModal.classList.add('hidden'));
-      document.getElementById('cancelBridgeBtn').addEventListener('click', () => bridgeModal.classList.add('hidden'));
-      bridgeModal.addEventListener('click', (e) => {
-        if (e.target === bridgeModal) bridgeModal.classList.add('hidden');
-      });
-      document.getElementById('copyRedirectUriBtn').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(getBridgeRedirectUri());
-          showToast(t('bridge.copied'));
-        } catch (_) {}
-      });
-      document.getElementById('authorizeBridgeBtn').addEventListener('click', async () => {
-        const val = document.getElementById('bridgeCredentialInput').value.trim();
-        if (!val) {
-          showToast(t('bridge.missingCred'), 'error');
-          return;
-        }
-        if (activeBridgePlatform === 'spotify') await connectSpotifyPKCE(val);
-        else if (activeBridgePlatform === 'youtube') connectYouTubeOAuth(val);
-        else if (activeBridgePlatform === 'apple') await connectAppleMusicKit(val);
-      });
-
-      // Filtros de Plataforma
       document.querySelectorAll('.plat-pill').forEach(pill => {
         pill.addEventListener('click', () => {
           document.querySelectorAll('.plat-pill').forEach(p => {
@@ -3134,7 +2692,6 @@
         });
       });
 
-      // Filtro Periodo
       const periodSelect = document.getElementById('periodSelect');
       const yearSelect = document.getElementById('yearSelect');
       periodSelect.addEventListener('change', (e) => {
@@ -3151,7 +2708,6 @@
         applyFiltersAndCompute();
       });
 
-      // Buscador instantáneo
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       searchInput.addEventListener('input', (e) => {
@@ -3166,7 +2722,6 @@
         applyFiltersAndCompute();
       });
 
-      // Ordenamientos rankings
       document.getElementById('artistOrderSelect').addEventListener('change', (e) => {
         state.artistOrder = e.target.value;
         renderAll();
@@ -3176,7 +2731,15 @@
         renderAll();
       });
 
-      // Drag & Drop e Input de Archivos
+      const artworkToggle = document.getElementById('artworkLookupToggle');
+      if (artworkToggle) {
+        artworkToggle.checked = artworkLookupsEnabled();
+        artworkToggle.addEventListener('change', () => {
+          try { localStorage.setItem(ARTWORK_PREF_KEY, artworkToggle.checked ? '1' : '0'); } catch (_) {}
+          if (artworkToggle.checked) applyFiltersAndCompute();
+        });
+      }
+
       const dropZone = document.getElementById('dropZone');
       const fileInput = document.getElementById('fileInput');
       dropZone.addEventListener('click', () => fileInput.click());
@@ -3195,7 +2758,6 @@
         if (e.dataTransfer.files.length) processUploadedFiles(e.dataTransfer.files);
       });
 
-      // Cerrar Modal Perfil Artista
       const artistModal = document.getElementById('artistProfileModal');
       document.getElementById('closeArtistModalBtn').addEventListener('click', () => {
         artistModal.classList.add('hidden');
@@ -3204,7 +2766,6 @@
         if (e.target === artistModal) artistModal.classList.add('hidden');
       });
 
-      // Modal Instalar App en Móvil
       const installModal = document.getElementById('installAppModal');
       const openInstall = () => installModal.classList.remove('hidden');
       const closeInstall = () => installModal.classList.add('hidden');
@@ -3213,10 +2774,9 @@
       document.getElementById('closeInstallModalBtn').addEventListener('click', closeInstall);
       document.getElementById('doneInstallModalBtn').addEventListener('click', closeInstall);
 
-      // Exportar Copia JSON
       document.getElementById('exportBackupBtn').addEventListener('click', () => {
-        if (!state.allRecords.length) {
-          showToast(t('toast.vaultEmpty'), 'error');
+        if (state.demo || !state.allRecords.length) {
+          showToast(t(state.demo ? 'demo.notice' : 'toast.vaultEmpty'), 'error');
           return;
         }
         const blob = new Blob([JSON.stringify(state.allRecords)], { type: 'application/json' });
@@ -3229,9 +2789,11 @@
         showToast(t('toast.backupDownloaded'));
       });
 
-      // Vaciar Bóveda Local
       const confirmModal = document.getElementById('confirmClearModal');
-      document.getElementById('openClearConfirmBtn').addEventListener('click', () => confirmModal.classList.remove('hidden'));
+      document.getElementById('openClearConfirmBtn').addEventListener('click', () => {
+        if (state.demo) exitDemo();
+        else confirmModal.classList.remove('hidden');
+      });
       document.getElementById('cancelClearBtn').addEventListener('click', () => confirmModal.classList.add('hidden'));
       document.getElementById('confirmClearBtn').addEventListener('click', async () => {
         await vault.clear();
@@ -3242,7 +2804,6 @@
         showToast(t('toast.vaultCleared'));
       });
 
-      // Controles interactivos de OmniPulsed
       document.getElementById('wrappedPeriodSelect').addEventListener('change', (e) => {
         state.wrapped.period = e.target.value;
         syncWrappedArtistOptions();
@@ -3350,7 +2911,6 @@
       document.getElementById('shareWrappedBtn').addEventListener('click', shareWrappedPNG);
     });
 
-    // Acciones de las listas generadas (sin atributos on* en el HTML)
     document.addEventListener('click', (event) => {
       for (let el = event.target instanceof Element ? event.target : null; el; el = el.parentElement) {
         if (el.dataset.artistProfile !== undefined) window.openArtistProfile(el.dataset.artistProfile);

@@ -28,11 +28,9 @@ Idiomas de la interfaz: español, inglés, alemán y árabe.
 ## Cómo se usa
 
 1. Abre [rawproyect.xyz/omnipulse](https://rawproyect.xyz/omnipulse).
-2. En **Importar datos**, suelta el JSON o CSV de privacidad de cada plataforma, o conecta Spotify y Apple Music si tienes tus propias credenciales de desarrollador.
+2. En **Importar datos**, abre la página de cada plataforma, descarga tus datos y suelta el ZIP, JSON o CSV.
 3. Revisa el resumen, las gráficas y las tarjetas OmniPulsed.
 4. En el móvil puedes instalarla como aplicación (PWA).
-
-Las credenciales de Spotify o Apple Music, si se usan, se guardan solo en ese navegador.
 
 ## Apoya el proyecto
 

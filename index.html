@@ -7,14 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="OmniPulse" />
-  <meta name="description" content="Analiza y unifica tu historial musical de Spotify, Apple Music, YouTube y Amazon Music de forma 100% privada en tu navegador." />
+  <meta name="description" content="Analiza y unifica tu historial musical de Spotify, Apple Music, YouTube y Amazon Music en tu navegador. El historial se guarda en este dispositivo." />
   <meta property="og:title" content="OmniPulse · Tu Universo Musical Unificado" />
-  <meta property="og:description" content="Analiza y unifica tu historial musical multiplataforma de forma 100% privada en tu navegador." />
+  <meta property="og:description" content="Analiza y unifica tu historial musical multiplataforma en tu navegador. El historial se guarda en este dispositivo." />
   <meta property="og:image" content="https://rawproyect.xyz/omnipulse/omnipulse-logo.png" />
   <meta property="og:type" content="website" />
   <title>OmniPulse · Tu Universo Musical Unificado</title>
 
-  <!-- Favicon e icono de aplicación OmniPulse -->
   <link rel="apple-touch-icon" href="omnipulse-logo.png" />
   <link rel="icon" type="image/png" href="omnipulse-logo.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='2.5' stroke-opacity='0.45'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Cpath d='M18 32h4l3.5-9 5 18 5-14 3.5 5H46' fill='none' stroke='%2309090b' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -34,7 +33,6 @@
       padding-bottom: env(safe-area-inset-bottom);
       overflow-x: hidden;
     }
-    /* Scrollbars minimalistas oscuros */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -70,7 +68,6 @@
     .nav-btn.active .nav-indicator {
       opacity: 1;
     }
-    /* Sector del reloj radial interactivo */
     .clock-wedge {
       transition: opacity 0.18s ease, transform 0.18s ease;
       cursor: pointer;
@@ -79,25 +76,30 @@
       opacity: 0.85;
       filter: brightness(1.15);
     }
-    /* Safe area para navegación móvil inferior */
     .mobile-bottom-nav {
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
     [dir="rtl"] .rtl-flip {
       transform: scaleX(-1);
     }
+    .header-search { min-width: 120px; }
+    @media (max-width: 1023px) {
+      .header-row { flex-wrap: wrap; }
+    }
+    @media (max-width: 767px) {
+      .header-row .header-brand { flex: 1 1 auto; }
+      .header-row .header-actions { display: contents; }
+      .header-row .header-search { flex: 1 1 55%; max-width: none; }
+    }
   </style>
   <link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="bg-[#09090b] text-white antialiased selection:bg-[#1DB954] selection:text-black">
 
-  <!-- LAYOUT PRINCIPAL -->
   <div class="min-h-screen flex flex-col md:flex-row max-w-[1440px] mx-auto">
 
-    <!-- SIDEBAR ESCRITORIO (OCULTO EN MÓVIL) -->
     <aside class="hidden md:flex md:w-64 lg:w-72 flex-shrink-0 flex-col justify-between border-r border-[#27272a] bg-[#09090b] p-5 sticky top-0 h-screen">
       <div class="flex flex-col gap-6">
-        <!-- Marca OmniPulse -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <svg class="w-10 h-10 flex-shrink-0 shadow-lg shadow-[#1DB954]/20 rounded-xl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -113,7 +115,6 @@
           </div>
         </div>
 
-        <!-- Navegación Desktop -->
         <nav class="flex flex-col gap-1.5">
           <button data-tab="overview" class="nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:text-white hover:bg-[#121216] transition-all text-start">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -152,7 +153,6 @@
           </button>
         </nav>
 
-        <!-- Estado de Plataformas Cargadas -->
         <div class="op-card p-4 flex flex-col gap-2.5 text-xs">
           <div class="flex items-center justify-between text-zinc-400 font-bold uppercase tracking-wider text-[11px]">
             <span data-i18n="sidebar.vault">Bóveda Local</span>
@@ -177,7 +177,6 @@
         </div>
       </div>
 
-      <!-- Acciones Rápidas Sidebar -->
       <div class="flex flex-col gap-2 pt-4 border-t border-[#27272a]">
         <a href="https://rawproyect.xyz" class="w-full py-2.5 px-3 rounded-xl bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-2 transition-colors">
           <svg class="w-4 h-4 text-[#1DB954] rtl-flip" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -191,14 +190,12 @@
           </svg>
           <span data-i18n="sidebar.install">Instalar como App en móvil</span>
         </button>
-        <p data-i18n="sidebar.privacy" class="text-[11px] text-zinc-500 text-center">100% Privado · Procesado en tu dispositivo</p>
+        <p data-i18n="sidebar.privacy" class="text-[11px] text-zinc-500 text-center">Historial en tu dispositivo · Sin cuenta de Raw Proyect</p>
       </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="flex-1 flex flex-col min-w-0 pb-24 md:pb-10">
 
-      <!-- CABECERA STICKY CON LOGO MÓVIL + FILTROS GLOBALES PERSISTENTES -->
       <header class="sticky top-0 z-30 bg-[#09090b]/95 backdrop-blur-md border-b border-[#27272a] px-4 py-3 md:px-6 flex flex-col gap-3">
         <a href="https://rawproyect.xyz" class="md:hidden inline-flex items-center gap-1.5 self-start text-[11px] font-semibold text-zinc-400 hover:text-[#1DB954] transition-colors">
           <svg class="w-3.5 h-3.5 rtl-flip" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -207,9 +204,8 @@
           <span data-i18n="sidebar.back">Volver a Raw Proyect</span>
         </a>
 
-        <!-- Fila Superior: Logo en móvil + Título + Buscador + Botón App -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 md:hidden">
+        <div class="header-row flex items-center justify-between gap-3">
+          <div class="header-brand flex items-center gap-2.5 md:hidden">
             <svg class="w-8 h-8 flex-shrink-0 rounded-lg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="64" height="64" rx="18" fill="#121216"/>
               <circle cx="32" cy="32" r="21" fill="#1DB954"/>
@@ -226,8 +222,7 @@
             <p id="desktopPeriodSubtitle" class="text-xs text-zinc-400">Analizando todo el historial multiplataforma</p>
           </div>
 
-          <div class="flex items-center gap-2 flex-1 md:flex-initial justify-end">
-            <!-- Selector de Idioma (ES / EN / DE / AR) -->
+          <div class="header-actions flex items-center gap-2 flex-1 md:flex-initial justify-end">
             <div class="relative flex items-center flex-shrink-0">
               <svg class="w-3.5 h-3.5 text-[#1DB954] absolute start-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
@@ -240,16 +235,14 @@
               </select>
             </div>
 
-            <!-- Acceso directo OmniPulsed en cabecera -->
-            <button data-jump="omnipulsed" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#1DB954] to-emerald-400 text-black font-black text-xs flex items-center gap-1.5 shadow-md shadow-[#1DB954]/20 hover:brightness-110 transition-all flex-shrink-0">
+            <button data-jump="omnipulsed" title="OmniPulsed" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#1DB954] to-emerald-400 text-black font-black text-xs flex items-center gap-1.5 shadow-md shadow-[#1DB954]/20 hover:brightness-110 transition-all flex-shrink-0">
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
               </svg>
               <span class="hidden sm:inline">OmniPulsed</span>
             </button>
 
-            <!-- Buscador Instantáneo -->
-            <div class="relative w-full max-w-[140px] sm:max-w-xs">
+            <div class="header-search relative w-full max-w-[140px] sm:max-w-xs">
               <svg class="w-4 h-4 text-zinc-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
@@ -265,9 +258,7 @@
           </div>
         </div>
 
-        <!-- Fila Inferior: Filtros Globales Persistentes (Plataformas + Periodo) -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <!-- Selector de Plataforma -->
           <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full" id="platformFilterBar">
             <button data-platform="all" data-i18n="filter.all" class="plat-pill active px-3 py-1 rounded-full text-xs font-bold bg-[#1DB954] text-black whitespace-nowrap transition-all">
               Todas
@@ -286,7 +277,6 @@
             </button>
           </div>
 
-          <!-- Selector de Periodo Temporal -->
           <div class="flex items-center gap-1.5">
             <select id="periodSelect" class="bg-[#18181c] border border-[#27272a] text-white text-xs font-semibold rounded-full px-3 py-1.5 outline-none cursor-pointer focus:border-[#1DB954]">
               <option value="all" data-i18n="period.all">Todo el historial</option>
@@ -302,7 +292,16 @@
         </div>
       </header>
 
-      <!-- BANNER BIENVENIDA CUANDO NO HAY DATOS -->
+      <section id="demoBanner" class="hidden px-4 md:px-6 pt-4">
+        <div class="op-card p-4 flex flex-wrap items-center justify-between gap-3 border-[#1DB954]/30">
+          <div>
+            <div data-i18n="demo.title" class="font-bold text-sm text-white">Datos de ejemplo</div>
+            <p data-i18n="demo.notice" class="text-xs text-zinc-400">Artistas y canciones inventados. No se guardan ni se mezclan con tu historial.</p>
+          </div>
+          <button id="exitDemoBtn" data-i18n="demo.exit" class="px-4 py-2 rounded-full bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-xs font-bold text-white">Salir de la demo</button>
+        </div>
+      </section>
+
       <section id="emptyBanner" class="p-4 md:p-6">
         <div class="op-card p-6 md:p-8 flex flex-col items-center text-center gap-4 border-[#1DB954]/30 bg-gradient-to-b from-[#1DB954]/10 to-[#121216]">
           <svg class="w-14 h-14 shadow-xl shadow-[#1DB954]/20 rounded-2xl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -314,12 +313,15 @@
           <div>
             <h2 data-i18n="empty.title" class="text-xl md:text-2xl font-black tracking-tight">Tu historial musical de todas tus apps, en un solo lugar</h2>
             <p data-i18n-html="empty.desc" class="text-xs md:text-sm text-zinc-400 max-w-xl mx-auto mt-1.5 leading-relaxed">
-              Combina reproducciones de <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> y <strong class="text-white">Amazon Music</strong>. Sin servidores externos ni registro: todo se procesa en tu navegador.
+              Combina reproducciones de <strong class="text-white">Spotify</strong>, <strong class="text-white">Apple Music</strong>, <strong class="text-white">YouTube / YT Music</strong> y <strong class="text-white">Amazon Music</strong>. El historial se guarda en este navegador. Las carátulas de iTunes solo se piden si las activas.
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
-            <button id="goToConnectQuickBtn" data-i18n="empty.connectCta" class="px-5 py-2.5 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-extrabold text-xs md:text-sm transition-transform active:scale-95 shadow-lg shadow-[#1DB954]/20">
-              Conectar plataformas
+            <button id="openDemoBtn" data-i18n="demo.open" class="px-5 py-2.5 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-extrabold text-xs md:text-sm transition-transform active:scale-95 shadow-lg shadow-[#1DB954]/20">
+              Ver demo
+            </button>
+            <button id="goToConnectQuickBtn" data-i18n="empty.connectCta" class="px-5 py-2.5 rounded-full bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-white font-bold text-xs md:text-sm transition-colors">
+              Abrir portales de exportación
             </button>
             <button id="goToImportQuickBtn" data-i18n="empty.cta" class="px-5 py-2.5 rounded-full bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-white font-bold text-xs md:text-sm transition-colors">
               Importar mis archivos JSON / CSV
@@ -328,12 +330,8 @@
         </div>
       </section>
 
-      <!-- ====================================================================== -->
-      <!-- PESTAÑA 1: RESUMEN                                                     -->
-      <!-- ====================================================================== -->
       <section id="tab-overview" class="tab-panel px-4 md:px-6 pt-4 flex flex-col gap-5">
         
-        <!-- Grid 2x2 / 4 KPIs Principales con % de Tendencia -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="op-card p-4 flex flex-col justify-between">
             <div class="flex items-baseline gap-2">
@@ -367,7 +365,6 @@
           </div>
         </div>
 
-        <!-- Cuota Multiplataforma + Cápsulas Verdes de Géneros -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="op-card p-5 flex flex-col gap-3">
             <div>
@@ -386,7 +383,6 @@
           </div>
         </div>
 
-        <!-- Top Artistas y Top Canciones Rápidos -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="op-card p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between">
@@ -412,12 +408,8 @@
         </div>
       </section>
 
-      <!-- ====================================================================== -->
-      <!-- PESTAÑA 2: GRÁFICAS & RELOJ RADIAL DE 24 HORAS                         -->
-      <!-- ====================================================================== -->
       <section id="tab-charts" class="tab-panel hidden px-4 md:px-6 pt-4 flex-col gap-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <!-- Reloj Radial 24h -->
           <div class="lg:col-span-5 op-card p-5 flex flex-col items-center text-center gap-3">
             <div class="w-full text-start">
               <h3 data-i18n="charts.clockTitle" class="text-base font-extrabold text-white">Listening Clock · Reloj 24h</h3>
@@ -429,7 +421,6 @@
             </div>
           </div>
 
-          <!-- Evolución Anual y Días de la Semana -->
           <div class="lg:col-span-7 flex flex-col gap-4">
             <div class="op-card p-5 flex flex-col gap-3">
               <div>
@@ -450,9 +441,6 @@
         </div>
       </section>
 
-      <!-- ====================================================================== -->
-      <!-- PESTAÑA 3: RANKINGS COMPLETOS (TOP 50 ARTISTAS & CANCIONES)            -->
-      <!-- ====================================================================== -->
       <section id="tab-artists" class="tab-panel hidden px-4 md:px-6 pt-4 flex-col gap-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="op-card p-5 flex flex-col gap-3">
@@ -485,13 +473,9 @@
         </div>
       </section>
 
-      <!-- ====================================================================== -->
-      <!-- PESTAÑA 4: OMNIPULSED (WRAPPED MULTIPLATAFORMA COMPARTIBLE)            -->
-      <!-- ====================================================================== -->
       <section id="tab-omnipulsed" class="tab-panel hidden px-4 md:px-6 pt-4 flex-col gap-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          <!-- COLUMNA IZQUIERDA: CONTROLES DE PERSONALIZACIÓN -->
           <div class="lg:col-span-5 op-card p-5 flex flex-col gap-5">
             <div>
               <div data-i18n="wrapped.badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 text-[#1DB954] text-[11px] font-black uppercase tracking-wider mb-2">
@@ -501,7 +485,6 @@
               <p data-i18n="wrapped.sub" class="text-xs text-zinc-400 mt-0.5">Personaliza tu tarjeta con estadísticas reales de todas tus plataformas y descárgala en alta definición.</p>
             </div>
 
-            <!-- 1. Periodo del OmniPulsed -->
             <div class="flex flex-col gap-1.5">
               <label data-i18n="wrapped.step1" class="text-xs font-bold text-zinc-300">1. Periodo a resumir</label>
               <select id="wrappedPeriodSelect" class="w-full bg-[#18181c] border border-[#27272a] focus:border-[#1DB954] text-white text-xs font-semibold rounded-xl px-3.5 py-2.5 outline-none cursor-pointer">
@@ -511,7 +494,6 @@
               </select>
             </div>
 
-            <!-- 2. Modo de Tarjeta -->
             <div class="flex flex-col gap-1.5">
               <label data-i18n="wrapped.step2" class="text-xs font-bold text-zinc-300">2. Tipo de tarjeta</label>
               <div class="grid grid-cols-2 gap-2">
@@ -524,14 +506,12 @@
               </div>
             </div>
 
-            <!-- Sub-opciones Modo Artista -->
             <div id="wrappedArtistControls" class="flex flex-col gap-1.5">
               <label data-i18n="wrapped.selectArtist" class="text-xs font-bold text-zinc-300">Selecciona artista (Top 10 del periodo)</label>
               <select id="wrappedArtistSelect" class="w-full bg-[#18181c] border border-[#27272a] focus:border-[#1DB954] text-white text-xs font-semibold rounded-xl px-3.5 py-2.5 outline-none cursor-pointer">
               </select>
             </div>
 
-            <!-- Sub-opciones Modo Top 5 / Top 10 -->
             <div id="wrappedTopControls" class="hidden flex-col gap-3">
               <div class="flex flex-col gap-1.5">
                 <label data-i18n="wrapped.rankCount" class="text-xs font-bold text-zinc-300">Cantidad en el ranking</label>
@@ -558,7 +538,6 @@
               </div>
             </div>
 
-            <!-- 3. Formato de Imagen -->
             <div class="flex flex-col gap-1.5">
               <label data-i18n="wrapped.step3" class="text-xs font-bold text-zinc-300">3. Formato de exportación</label>
               <div class="grid grid-cols-2 gap-2">
@@ -571,7 +550,6 @@
               </div>
             </div>
 
-            <!-- 4. Tema Visual -->
             <div class="flex flex-col gap-1.5">
               <label data-i18n="wrapped.step4" class="text-xs font-bold text-zinc-300">4. Estilo de color</label>
               <div class="grid grid-cols-3 gap-2">
@@ -587,7 +565,6 @@
               </div>
             </div>
 
-            <!-- Botones de Acción: Descargar PNG y Compartir -->
             <div class="pt-3 border-t border-[#27272a] flex flex-col sm:flex-row gap-2.5">
               <button id="downloadWrappedBtn" class="flex-1 py-3 px-4 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#1DB954]/20 transition-transform active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -604,7 +581,6 @@
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: PREVISUALIZACIÓN EN TIEMPO REAL DEL CANVAS HD -->
           <div class="lg:col-span-7 op-card p-5 flex flex-col items-center justify-center bg-[#0c0c0f]">
             <div class="w-full flex items-center justify-between mb-3 text-xs text-zinc-400">
               <span data-i18n="wrapped.preview" class="font-bold text-zinc-300">Vista previa en alta resolución</span>
@@ -618,123 +594,88 @@
         </div>
       </section>
 
-      <!-- ====================================================================== -->
-      <!-- PESTAÑA 5: IMPORTADOR UNIVERSAL MULTIPLATAFORMA & PUENTE DIRECTO       -->
-      <!-- ====================================================================== -->
       <section id="tab-import" class="tab-panel hidden px-4 md:px-6 pt-4 flex-col gap-5">
 
-        <!-- PUENTE DE CONEXIÓN DIRECTA A PLATAFORMAS (SIN REGISTRO) -->
         <div class="op-card p-5 md:p-6 flex flex-col gap-4 border-[#1DB954]/25">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 text-[#1DB954] text-[10px] font-black uppercase tracking-wider mb-1.5" data-i18n="bridge.badge">
                 ⚡ Puente Directo · Sin Registro
               </div>
-              <h2 data-i18n="bridge.title" class="text-lg font-extrabold text-white">Conectar Plataformas</h2>
-              <p data-i18n="bridge.sub" class="text-xs text-zinc-400 mt-0.5">Enlaza tu cuenta directamente desde el navegador mediante OAuth/API oficial o accede al portal de exportación directo, sin servidores intermedios.</p>
+              <h2 data-i18n="bridge.title" class="text-lg font-extrabold text-white">Consigue tu historial</h2>
+              <p data-i18n="bridge.sub" class="text-xs text-zinc-400 mt-0.5">Abre la página de cada plataforma, descarga tus datos y suelta el ZIP abajo.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Spotify Bridge -->
             <div class="op-card-elevated p-4 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                   <span class="w-9 h-9 rounded-xl bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center font-black text-sm">S</span>
                   <div>
                     <div class="font-bold text-sm text-white">Spotify</div>
-                    <div data-i18n="bridge.spotifyDesc" class="text-[11px] text-zinc-400">Inicia sesión en tu cuenta y descarga tu historial</div>
+                    <div data-i18n="bridge.spotifyDesc" class="text-[11px] text-zinc-400">Abre la página de privacidad de Spotify para descargar el paquete</div>
                   </div>
                 </div>
-                <span id="bridgeStatus-spotify" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1DB954]/15 text-[#1DB954]" data-i18n="bridge.ready">Acceso directo</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1DB954]/15 text-[#1DB954]" data-i18n="bridge.ready">Portal oficial</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <a id="bridgeDirect-spotify" href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener noreferrer" data-bridge-direct="spotify" class="flex-1 py-2 px-3 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginSpotify">
-                  Iniciar sesión en Spotify ↗
+                <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener noreferrer" data-bridge-direct="spotify" class="flex-1 py-2 px-3 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginSpotify">
+                  Abrir privacidad de Spotify ↗
                 </a>
-                <button id="bridgeSync-spotify" class="hidden py-2 px-3 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-extrabold text-xs transition-all" data-i18n="bridge.syncNow">
-                  Sincronizar
-                </button>
-                <button id="bridgeDisconnect-spotify" class="hidden py-2 px-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs transition-all" data-i18n="bridge.disconnect">
-                  Desconectar
-                </button>
-                <button id="bridgeConnect-spotify" data-bridge="spotify" class="py-2 px-3 rounded-full bg-[#121216] hover:bg-[#202026] border border-[#27272a] text-zinc-400 hover:text-white font-semibold text-xs transition-colors" data-i18n="bridge.apiAdvanced">
-                  API
-                </button>
               </div>
             </div>
 
-            <!-- Apple Music Bridge -->
             <div class="op-card-elevated p-4 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                   <span class="w-9 h-9 rounded-xl bg-[#FA243C]/15 text-[#FA243C] flex items-center justify-center font-black text-sm">A</span>
                   <div>
                     <div class="font-bold text-sm text-white">Apple Music</div>
-                    <div data-i18n="bridge.appleDesc" class="text-[11px] text-zinc-400">Inicia sesión con tu Apple ID para exportar tus datos</div>
+                    <div data-i18n="bridge.appleDesc" class="text-[11px] text-zinc-400">Abre privacy.apple.com para pedir tus datos de Apple Music</div>
                   </div>
                 </div>
-                <span id="bridgeStatus-apple" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FA243C]/15 text-[#FA243C]" data-i18n="bridge.ready">Acceso directo</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FA243C]/15 text-[#FA243C]" data-i18n="bridge.ready">Portal oficial</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <a id="bridgeDirect-apple" href="https://privacy.apple.com/" target="_blank" rel="noopener noreferrer" data-bridge-direct="apple" class="flex-1 py-2 px-3 rounded-full bg-[#FA243C] hover:brightness-110 text-white font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginApple">
-                  Iniciar sesión en Apple ↗
+                <a href="https://privacy.apple.com/" target="_blank" rel="noopener noreferrer" data-bridge-direct="apple" class="flex-1 py-2 px-3 rounded-full bg-[#FA243C] hover:brightness-110 text-white font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginApple">
+                  Abrir privacidad de Apple ↗
                 </a>
-                <button id="bridgeSync-apple" class="hidden py-2 px-3 rounded-full bg-[#FA243C] hover:brightness-110 text-white font-extrabold text-xs transition-all" data-i18n="bridge.syncNow">
-                  Sincronizar
-                </button>
-                <button id="bridgeDisconnect-apple" class="hidden py-2 px-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs transition-all" data-i18n="bridge.disconnect">
-                  Desconectar
-                </button>
-                <button id="bridgeConnect-apple" data-bridge="apple" class="py-2 px-3 rounded-full bg-[#121216] hover:bg-[#202026] border border-[#27272a] text-zinc-400 hover:text-white font-semibold text-xs transition-colors" data-i18n="bridge.apiAdvanced">
-                  API
-                </button>
               </div>
             </div>
 
-            <!-- YouTube / YT Music Bridge -->
             <div class="op-card-elevated p-4 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                   <span class="w-9 h-9 rounded-xl bg-[#FF0000]/15 text-[#FF0000] flex items-center justify-center font-black text-sm">YT</span>
                   <div>
                     <div class="font-bold text-sm text-white">YouTube / YT Music</div>
-                    <div data-i18n="bridge.youtubeDesc" class="text-[11px] text-zinc-400">Inicia sesión con Google para descargar tu historial</div>
+                    <div data-i18n="bridge.youtubeDesc" class="text-[11px] text-zinc-400">Abre Google Takeout para descargar watch-history.json</div>
                   </div>
                 </div>
-                <span id="bridgeStatus-youtube" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF0000]/15 text-[#FF0000]" data-i18n="bridge.ready">Acceso directo</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF0000]/15 text-[#FF0000]" data-i18n="bridge.ready">Portal oficial</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <a id="bridgeDirect-youtube" href="https://takeout.google.com/settings/takeout/custom/youtube" target="_blank" rel="noopener noreferrer" data-bridge-direct="youtube" class="flex-1 py-2 px-3 rounded-full bg-[#FF0000] hover:brightness-110 text-white font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginYoutube">
-                  Iniciar sesión en Google ↗
+                <a href="https://takeout.google.com/settings/takeout/custom/youtube" target="_blank" rel="noopener noreferrer" data-bridge-direct="youtube" class="flex-1 py-2 px-3 rounded-full bg-[#FF0000] hover:brightness-110 text-white font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginYoutube">
+                  Abrir Google Takeout ↗
                 </a>
-                <button id="bridgeSync-youtube" class="hidden py-2 px-3 rounded-full bg-[#FF0000] hover:brightness-110 text-white font-extrabold text-xs transition-all" data-i18n="bridge.syncNow">
-                  Sincronizar
-                </button>
-                <button id="bridgeDisconnect-youtube" class="hidden py-2 px-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs transition-all" data-i18n="bridge.disconnect">
-                  Desconectar
-                </button>
-                <button id="bridgeConnect-youtube" data-bridge="youtube" class="py-2 px-3 rounded-full bg-[#121216] hover:bg-[#202026] border border-[#27272a] text-zinc-400 hover:text-white font-semibold text-xs transition-colors" data-i18n="bridge.apiAdvanced">
-                  API
-                </button>
               </div>
             </div>
 
-            <!-- Amazon Music Bridge -->
             <div class="op-card-elevated p-4 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                   <span class="w-9 h-9 rounded-xl bg-[#00A8E1]/15 text-[#00A8E1] flex items-center justify-center font-black text-sm">AM</span>
                   <div>
                     <div class="font-bold text-sm text-white">Amazon Music</div>
-                    <div data-i18n="bridge.amazonDesc" class="text-[11px] text-zinc-400">Inicia sesión en Amazon para solicitar tus datos</div>
+                    <div data-i18n="bridge.amazonDesc" class="text-[11px] text-zinc-400">Abre el centro de privacidad de Amazon para solicitar tus datos</div>
                   </div>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00A8E1]/15 text-[#00A8E1]" data-i18n="bridge.ready">Acceso directo</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00A8E1]/15 text-[#00A8E1]" data-i18n="bridge.ready">Portal oficial</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <a href="https://www.amazon.com/gp/privacycentral/dsar/preview.html" target="_blank" rel="noopener noreferrer" data-bridge-direct="amazon" class="flex-1 py-2 px-3 rounded-full bg-[#00A8E1] hover:brightness-110 text-black font-extrabold text-xs text-center transition-all" data-i18n="bridge.loginAmazon">
-                  Iniciar sesión en Amazon ↗
+                  Abrir privacidad de Amazon ↗
                 </a>
               </div>
             </div>
@@ -745,11 +686,10 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 data-i18n="import.title" class="text-lg font-extrabold text-white">Importador Universal Multiplataforma</h2>
-              <p data-i18n="import.sub" class="text-xs text-zinc-400 mt-0.5">Arrastra tus archivos JSON o CSV de cualquier plataforma. Deduplicación automática en IndexedDB.</p>
+              <p data-i18n="import.sub" class="text-xs text-zinc-400 mt-0.5">Arrastra el ZIP, JSON o CSV de cada plataforma, o la copia de seguridad de OmniPulse. No hace falta descomprimir. Los duplicados se descartan solos.</p>
             </div>
           </div>
 
-          <!-- ZONA DRAG & DROP -->
           <div id="dropZone" class="border-2 border-dashed border-[#27272a] hover:border-[#1DB954] bg-[#18181c]/60 rounded-2xl p-8 text-center cursor-pointer transition-all flex flex-col items-center gap-3">
             <div class="w-12 h-12 rounded-full bg-[#1DB954]/15 text-[#1DB954] flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -758,12 +698,11 @@
             </div>
             <div>
               <p data-i18n="import.dropTitle" class="text-sm font-bold text-white">Toca para seleccionar o arrastra aquí tus archivos</p>
-              <p data-i18n-html="import.dropSub" class="text-xs text-zinc-400 mt-1">Admite múltiples archivos <code class="text-zinc-200">.json</code> y <code class="text-zinc-200">.csv</code> simultáneamente</p>
+              <p data-i18n-html="import.dropSub" class="text-xs text-zinc-400 mt-1">Admite múltiples archivos <code class="text-zinc-200">.zip</code>, <code class="text-zinc-200">.json</code> y <code class="text-zinc-200">.csv</code> simultáneamente</p>
             </div>
-            <input id="fileInput" type="file" accept=".json,.csv,application/json,text/csv" multiple class="hidden" />
+            <input id="fileInput" type="file" accept=".zip,.json,.csv,application/zip,application/json,text/csv" multiple class="hidden" />
           </div>
 
-          <!-- Progreso de Importación -->
           <div id="importProgressBox" class="hidden op-card-elevated p-4 flex flex-col gap-2 text-xs">
             <div class="flex items-center justify-between font-bold">
               <span id="importStatusLabel" data-i18n="import.analyzing" class="text-[#1DB954]">Analizando archivos...</span>
@@ -775,7 +714,6 @@
             <p id="importSummaryLog" class="text-zinc-400"></p>
           </div>
 
-          <!-- Guía de Formatos Compatibles -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="op-card-elevated p-4 flex flex-col gap-1.5">
               <div class="font-bold text-white flex items-center gap-2">
@@ -814,12 +752,19 @@
             </div>
           </div>
 
-          <!-- Gestión de la Bóveda Local -->
+          <label class="flex items-start gap-2.5 text-xs text-zinc-300 cursor-pointer">
+            <input id="artworkLookupToggle" type="checkbox" class="mt-0.5 accent-[#1DB954]" />
+            <span data-i18n="artwork.toggle">Buscar carátulas en iTunes. Envía el nombre del artista a Apple solo si lo activas.</span>
+          </label>
+
           <div class="pt-4 border-t border-[#27272a] flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs text-zinc-400">
               <span data-i18n="import.vaultCountLabel">Registros guardados localmente:</span> <strong id="importVaultCount" class="text-white">0</strong>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="openDemoImportBtn" data-i18n="demo.open" class="px-4 py-2 rounded-full bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-xs font-bold text-white transition-colors">
+                Ver demo
+              </button>
               <button id="exportBackupBtn" data-i18n="import.exportBtn" class="px-4 py-2 rounded-full bg-[#18181c] hover:bg-[#202026] border border-[#27272a] text-xs font-bold text-white transition-colors">
                 Exportar Copia JSON
               </button>
@@ -833,7 +778,6 @@
     </main>
   </div>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA PARA MÓVILES -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#09090b]/95 backdrop-blur-lg border-t border-[#27272a] mobile-bottom-nav px-1 pt-2 flex items-center justify-around">
     <button data-tab="overview" class="nav-btn active flex flex-col items-center gap-1 py-1 px-2 text-zinc-400">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -871,13 +815,9 @@
     </button>
   </nav>
 
-  <!-- ========================================================================== -->
-  <!-- MODAL PERFIL DETALLADO DE ARTISTA                                          -->
-  <!-- ========================================================================== -->
   <div id="artistProfileModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
     <div class="bg-[#09090b] border border-[#27272a] rounded-t-3xl sm:rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       
-      <!-- Cabecera degradada con Avatar generado con iniciales y botón volver -->
       <div id="artistModalHeader" class="relative p-6 pb-5 bg-gradient-to-b from-[#1DB954]/35 via-[#121216] to-[#09090b] flex flex-col gap-4">
         <div class="flex items-center justify-between">
           <button id="closeArtistModalBtn" class="w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center border border-white/10 transition-colors" aria-label="Cerrar">
@@ -901,10 +841,8 @@
         </div>
       </div>
 
-      <!-- KPIs y Top Canciones del Artista -->
       <div class="p-5 pt-2 overflow-y-auto flex flex-col gap-4">
         
-        <!-- Grid 2x2 de métricas -->
         <div class="grid grid-cols-2 gap-3">
           <div class="op-card p-3.5">
             <div id="artistModalPlays" class="text-2xl font-black text-[#1DB954]">0x</div>
@@ -927,19 +865,16 @@
           </div>
         </div>
 
-        <!-- Desglose por Plataforma para este artista -->
         <div class="op-card p-4 flex flex-col gap-2">
           <div data-i18n="artistModal.platTitle" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Reproducciones por Plataforma</div>
           <div id="artistModalPlatBreakdown" class="flex flex-wrap gap-2 text-xs"></div>
         </div>
 
-        <!-- Tus Top Canciones de este Artista -->
         <div class="flex flex-col gap-2">
           <h3 id="artistModalTracksHeading" class="text-sm font-extrabold text-white">Tus canciones más escuchadas</h3>
           <div id="artistModalTopTracks" class="flex flex-col gap-2"></div>
         </div>
 
-        <!-- Botón directo para crear tarjeta OmniPulsed de este artista -->
         <button id="artistModalCreateWrappedBtn" class="w-full py-3 px-4 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#1DB954]/20 transition-transform active:scale-95 mt-1">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
@@ -950,9 +885,6 @@
     </div>
   </div>
 
-  <!-- ========================================================================== -->
-  <!-- MODAL INSTRUCCIONES PWA "INSTALAR COMO APP EN MÓVIL"                       -->
-  <!-- ========================================================================== -->
   <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#121216] border border-[#27272a] rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
       <div class="flex items-center justify-between">
@@ -968,7 +900,7 @@
       </div>
 
       <p data-i18n="install.intro" class="text-xs text-zinc-400 leading-relaxed">
-        OmniPulse está diseñado como Progressive Web App (PWA) para funcionar a pantalla completa en tu teléfono sin barras de navegador:
+        Puedes añadir OmniPulse a la pantalla de inicio para abrirlo a pantalla completa:
       </p>
 
       <div class="op-card-elevated p-4 flex flex-col gap-2 text-xs">
@@ -998,7 +930,6 @@
     </div>
   </div>
 
-  <!-- MODAL CONFIRMACIÓN BORRADO (SIN USAR confirm() NATIVO) -->
   <div id="confirmClearModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#121216] border border-[#27272a] rounded-2xl max-w-sm w-full p-6 shadow-2xl flex flex-col gap-4">
       <h3 data-i18n="confirmClear.title" class="text-base font-extrabold text-white">¿Vaciar bóveda local?</h3>
@@ -1012,38 +943,6 @@
     </div>
   </div>
 
-  <!-- MODAL PUENTE DE CONEXIÓN OAUTH / API (SIN REGISTRO) -->
-  <div id="bridgeModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#121216] border border-[#27272a] rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h3 id="bridgeModalTitle" class="text-base font-extrabold text-white">Conectar plataforma</h3>
-        <button id="closeBridgeModalBtn" class="w-8 h-8 rounded-full bg-[#18181c] text-zinc-400 hover:text-white flex items-center justify-center">✕</button>
-      </div>
-
-      <p id="bridgeModalDesc" class="text-xs text-zinc-400 leading-relaxed"></p>
-
-      <div id="bridgeRedirectBox" class="op-card-elevated p-3 flex flex-col gap-1.5 text-xs">
-        <div class="flex items-center justify-between">
-          <span data-i18n="bridge.redirectLabel" class="font-bold text-zinc-300">Redirect URI para tu app:</span>
-          <button id="copyRedirectUriBtn" data-i18n="bridge.copyBtn" class="text-[11px] font-bold text-[#1DB954] hover:underline">Copiar</button>
-        </div>
-        <code id="bridgeRedirectUriText" class="text-[11px] text-zinc-300 break-all bg-[#09090b] px-2.5 py-1.5 rounded-lg border border-[#27272a]"></code>
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label id="bridgeCredentialLabel" for="bridgeCredentialInput" class="text-xs font-bold text-zinc-300">Client ID</label>
-        <input id="bridgeCredentialInput" type="text" class="w-full bg-[#18181c] border border-[#27272a] focus:border-[#1DB954] text-white text-xs rounded-xl px-3.5 py-2.5 outline-none" placeholder="" />
-        <p data-i18n="bridge.localNote" class="text-[11px] text-zinc-500">Se guarda solo en tu navegador (localStorage). Sin registro ni servidores externos.</p>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="cancelBridgeBtn" data-i18n="confirmClear.cancel" class="px-4 py-2 rounded-full bg-[#18181c] text-white text-xs font-bold">Cancelar</button>
-        <button id="authorizeBridgeBtn" data-i18n="bridge.authorizeBtn" class="px-5 py-2 rounded-full bg-[#1DB954] hover:bg-[#22c55e] text-black text-xs font-extrabold">Autorizar y conectar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST DE NOTIFICACIONES -->
   <div id="toastBox" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script src="app.js"></script>
